@@ -1010,7 +1010,11 @@ button.owner:hover, button.owner:focus-visible { border-color: rgba(255,183,0,.5
   .fg-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter, 16px) * -1); padding-inline: var(--gutter, 16px); scrollbar-width: none; }
   .fg-filter::-webkit-scrollbar { display: none; }
   .fg-filter .pill { flex: none; }
+  /* всплывающий фильтр каталога: при прокрутке вверх — под шапкой, при прокрутке вниз — прячется */
+  .fg-float { position: fixed; left: 0; right: 0; top: var(--fg-top, 64px); z-index: 40; margin: 0; padding-block: 10px; background: rgba(11, 11, 12, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transform: translateY(-130%); opacity: 0; pointer-events: none; transition: transform .28s var(--ease-out, ease), opacity .2s; }
+  .fg-float[data-on] { transform: none; opacity: 1; pointer-events: auto; }
 }
+@media (min-width: 720px) { .fg-float { display: none; } }
 .ft-promo { display: grid; grid-template-rows: auto 1fr; border-color: rgba(255, 183, 0, .5); }
 .ft-promo h3 { margin: 0; font: 500 clamp(20px, 1.6vw, 24px)/1.18 var(--font-display); letter-spacing: -.02em; color: var(--text); }
 .ft-promo p { margin: 0; }
@@ -1268,3 +1272,13 @@ button.owner:hover, button.owner:focus-visible { border-color: rgba(255,183,0,.5
 .blk-dark > section .prose, .blk-dark > section h2 { color: inherit; }
 .blk-video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #000; margin-top: 24px; }
 .blk-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Скелетон-загрузка картинок (правка 29.11.2026): пока фото не пришло — переливающаяся заглушка.
+   Слой под картинкой (z-index -1 внутри isolation), картинка его закрывает; после загрузки слой выключается (SkeletonWatch). */
+.ft-media, .art-cover, .art-more-img, .rimg { position: relative; isolation: isolate; background-color: #121418; }
+.ft-media::before, .art-cover::before, .art-more-img::before, .rimg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .07) 55%, transparent 80%); transform: translateX(-100%); animation: ccSkel 1.5s ease-in-out infinite; pointer-events: none; }
+:is(.ft-media, .art-cover, .art-more-img, .rimg)[data-loaded]::before { animation: none; opacity: 0; }
+@keyframes ccSkel { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .ft-media::before, .art-cover::before, .art-more-img::before, .rimg::before { animation: none; opacity: .5; transform: none; } }
+[data-theme="light"] :is(.ft-media, .art-cover, .art-more-img, .rimg) { background-color: #e9e6df; }
+[data-theme="light"] :is(.ft-media, .art-cover, .art-more-img, .rimg)::before { background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .55) 50%, transparent 80%); }
