@@ -31,6 +31,7 @@ import { OffscreenPause } from "@/components/motion/OffscreenPause";
 import { ScrollHints } from "@/components/motion/ScrollHints";
 import { LeadModal } from "@/components/LeadModal";
 import { BitrixWidget } from "@/components/BitrixWidget";
+import { SkeletonWatch } from "@/components/SkeletonWatch";
 import { TelegramPopup } from "@/components/TelegramPopup";
 import { TgBotPromo } from "@/components/TgBotPromo";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CookieNotice />
         <BitrixWidget />
         <TelegramPopup />
+        <SkeletonWatch />
         <TgBotPromo />
         <Analytics />
       </body>
