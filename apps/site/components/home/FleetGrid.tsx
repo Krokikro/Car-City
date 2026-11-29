@@ -42,7 +42,7 @@ export function FleetTile({ m, t, lang, i = 0, priority = false, buyOnly = false
   return (
     <article className={`ft${sale ? " has-sale" : ""}`} style={{ ["--i" as string]: i }}>
       <a className="ft-media" href={link} aria-label={loc(lang, m.name)}>
-        <CarArt slug={m.slug} name={loc(lang, m.name)} priority={priority} lit sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 340px" />
+        <CarArt slug={m.slug} name={loc(lang, m.name)} priority={priority} lit sizes="(max-width: 640px) 86vw, (max-width: 1100px) 46vw, 340px" />
         <span className={`ft-cls ft-cls-${m.cls}`}>{t.classes[m.cls] ?? m.cls}</span>
         <SaleChips chips={chips} />
       </a>
@@ -142,6 +142,33 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
     ro.observe(el);
     return () => { clearTimeout(t); ro.disconnect(); };
   }, []);
+  // Мобильный: фильтр классов всплывает сверху, когда человек листает каталог вверх, и прячется при прокрутке вниз,
+  // чтобы сменить класс, не возвращаясь к началу списка (правка 29.11.2026)
+  const filterRef = useRef<HTMLDivElement>(null);
+  const [float, setFloat] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const y = scrollY, d = y - last;
+      if (Math.abs(d) < 6) return;
+      last = y;
+      const s = sec.current, f = filterRef.current;
+      if (!s || !f || innerWidth >= 720) return setFloat(false);
+      const head = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 64;
+      const r = s.getBoundingClientRect();
+      const inside = r.top < head && r.bottom > head + 160 && f.getBoundingClientRect().bottom < head;
+      setFloat(inside && d < 0);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener("scroll", on, { passive: true });
+    return () => { removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  const pick = (v: View, fromFloat = false) => {
+    setView(v);
+    if (fromFloat) { setFloat(false); sec.current?.querySelector(".ft-grid")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  };
   const popular = buyOnly ? popularOf(fleet).concat(fleet).filter((c, i, a) => a.indexOf(c) === i).slice(0, Math.max(8, popularOf(fleet).length)) : popularOf(fleet);
   const order = (a: FleetCar, b: FleetCar) => fleetClasses.findIndex((c) => c.id === a.cls) - fleetClasses.findIndex((c) => c.id === b.cls);
   const shown = view === "popular" ? popular : view === "all" ? [...fleet].sort(order) : fleet.filter((f) => f.cls === view);
@@ -167,9 +194,17 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
             <h2 id="fleet-title" className="display" data-split>{title ?? t.title}</h2>
           </div>
         </div>
-        <div className="fg-filter" role="group" aria-label={t.classLabel}>
+        <div ref={filterRef} className="fg-filter" role="group" aria-label={t.classLabel}>
           {pills.map((c) => (
-            <button key={c.id} type="button" className="pill" aria-pressed={view === c.id} onClick={() => setView(c.id)}>
+            <button key={c.id} type="button" className="pill" aria-pressed={view === c.id} onClick={() => pick(c.id)}>
+              {c.name}
+              {c.n !== undefined && <span className="pill-count">{c.n}</span>}
+            </button>
+          ))}
+        </div>
+        <div className="fg-filter fg-float" role="group" aria-label={t.classLabel} data-on={float || undefined} aria-hidden={!float} inert={!float}>
+          {pills.map((c) => (
+            <button key={c.id} type="button" className="pill" aria-pressed={view === c.id} onClick={() => pick(c.id, true)} tabIndex={float ? 0 : -1}>
               {c.name}
               {c.n !== undefined && <span className="pill-count">{c.n}</span>}
             </button>
@@ -177,7 +212,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
         </div>
         <div className="ft-grid" key={view}>
           {items.map((it, i) => "car" in it
-            ? <FleetTile key={it.car.slug} m={it.car} t={t} lang={lang} i={i} priority={i < 4} buyOnly={buyOnly} />
+            ? <FleetTile key={it.car.slug} m={it.car} t={t} lang={lang} i={i} priority={false} buyOnly={buyOnly} />
             : <PromoTile key={it.promo} kind={it.promo} lang={lang} i={i} />)}
           {view === "popular" && (
             <button type="button" className="ft ft-more" onClick={() => setView("all")} style={{ ["--i" as string]: items.length }}>

@@ -21,8 +21,23 @@ export function HeroVideo({ t }: { t: HomeText["hero"] }) {
     const el = root.current!;
     const v = video.current!;
     const basic = document.documentElement.dataset.gfx === "basic";
+    // Видео подключаем после загрузки страницы и только одно — под ширину экрана (раньше браузер мог тянуть все три файла,
+    // и они отнимали канал у первого экрана). При экономии трафика и медленной сети остаётся постер (оптимизация 29.11.2026)
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slow = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType ?? ""));
+    let started = false;
+    const start = () => {
+      if (started || slow) return;
+      started = true;
+      const w = innerWidth;
+      v.src = asset(`/video/hero-${w <= 720 ? 854 : w <= 1680 ? 1280 : 1920}.mp4`);
+      v.load();
+      v.play().catch(() => {});
+    };
+    const startSoon = () => setTimeout(start, 1200);
+    if (document.readyState === "complete") startSoon(); else addEventListener("load", startSoon, { once: true });
     // экономим трафик и батарею: видео играет, только пока первый экран виден
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 });
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? started && v.play().catch(() => {}) : v.pause()), { threshold: 0.05 });
     io.observe(el);
     if (basic) return () => io.disconnect();
 
@@ -54,11 +69,7 @@ export function HeroVideo({ t }: { t: HomeText["hero"] }) {
       <div className="hv-pin">
         <div className="hv-frame" style={{ ["--poster" as string]: `url(${asset("/video/hero-poster.webp")})` }}>
           <div className="hv-fill" aria-hidden="true" />
-          <video ref={video} className="hv-video" muted loop playsInline autoPlay preload="metadata" poster={asset("/video/hero-poster.webp")} aria-hidden="true">
-            <source src={asset("/video/hero-854.mp4")} type="video/mp4" media="(max-width: 720px)" />
-            <source src={asset("/video/hero-1280.mp4")} type="video/mp4" media="(max-width: 1680px)" />
-            <source src={asset("/video/hero-1920.mp4")} type="video/mp4" />
-          </video>
+          <video ref={video} className="hv-video" muted loop playsInline preload="none" poster={asset("/video/hero-poster.webp")} aria-hidden="true" />
           <div className="hv-shade" aria-hidden="true" />
           <div className="hv-curtain" aria-hidden="true" />
         </div>
