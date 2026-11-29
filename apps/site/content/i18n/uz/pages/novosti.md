@@ -42,12 +42,6 @@ Taksida ishlash uchun qaysi Xitoy avtomobillari koʻproq mos keladi? Chery Tiggo
 
 Taksida ishlash uchun avtomobil ijaraga olishdagi eng keng tarqalgan 10 ta xatoni koʻrib chiqamiz: shartnoma, yashirin toʻlovlar, avtomobil tanlash, hujjatlar, xarajatlar va moliyaviy yoʻqotishlardan saqlanishga yordam beradigan maslahatlar
 
-### [Taksini mahalliylashtirish toʻgʻrisidagi qonunning yangilanishi: endi qaysi yangi modellar mos keladi](https://car-city.pro/novosti/lokalizaciya-taksi-2026-kakie-avtomobili-podhodyat)
-
-22.06.2026
-
-2026 yil 1 martdan kuchga kirgan taksini mahalliylashtirish toʻgʻrisidagi qonunning yangi talablarini koʻrib chiqamiz. Taksida ishlashga ruxsat etilgan avtomobillar roʻyxati va muhim oʻzgarishlar.
-
 ### [Taksida sotib olish huquqi bilan ijara uchun TOP avtomobillar](https://car-city.pro/novosti/top-avtomobilej-dlya-arendyi-s-pravom-vyikupa-v-taksi)
 
 22.06.2026
