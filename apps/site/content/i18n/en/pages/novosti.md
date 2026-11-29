@@ -42,12 +42,6 @@ Which Chinese cars are best for taxi work? We compare the Chery Tiggo 4, Tiggo 4
 
 We look at the 10 most common mistakes when renting a car for taxi work: the contract, hidden fees, choosing a car, documents, expenses, plus tips to help you avoid losing money
 
-### [Update to the taxi localization law: which new models now qualify](https://car-city.pro/novosti/lokalizaciya-taksi-2026-kakie-avtomobili-podhodyat)
-
-22.06.2026
-
-We explain the new requirements of the taxi localization law from 1 March 2026. The list of cars allowed for taxi work and the key changes.
-
 ### [TOP cars for rent-to-own in taxi](https://car-city.pro/novosti/top-avtomobilej-dlya-arendyi-s-pravom-vyikupa-v-taksi)
 
 22.06.2026
