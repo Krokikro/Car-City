@@ -146,6 +146,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
   // чтобы сменить класс, не возвращаясь к началу списка (правка 29.11.2026)
   const filterRef = useRef<HTMLDivElement>(null);
   const [float, setFloat] = useState(false);
+  const quiet = useRef(0);
   useEffect(() => {
     let last = scrollY;
     let raf = 0;
@@ -158,6 +159,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
       if (!s || !f || innerWidth >= 720) return setFloat(false);
       const head = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 64;
       const r = s.getBoundingClientRect();
+      if (Date.now() < quiet.current) return setFloat(false);
       const inside = r.top < head && r.bottom > head + 160 && f.getBoundingClientRect().bottom < head;
       setFloat(inside && d < 0);
     };
@@ -167,7 +169,16 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
   }, []);
   const pick = (v: View, fromFloat = false) => {
     setView(v);
-    if (fromFloat) { setFloat(false); sec.current?.querySelector(".ft-grid")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (!fromFloat) return;
+    // выбрали класс во всплывшем фильтре — ведём к началу списка; пока страница едет вверх, фильтр не всплывает
+    setFloat(false);
+    quiet.current = Date.now() + 1600;
+    requestAnimationFrame(() => {
+      const f = filterRef.current;
+      if (!f) return;
+      const head = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
+      scrollTo({ top: f.getBoundingClientRect().top + scrollY - head - 12, behavior: "smooth" });
+    });
   };
   const popular = buyOnly ? popularOf(fleet).concat(fleet).filter((c, i, a) => a.indexOf(c) === i).slice(0, Math.max(8, popularOf(fleet).length)) : popularOf(fleet);
   const order = (a: FleetCar, b: FleetCar) => fleetClasses.findIndex((c) => c.id === a.cls) - fleetClasses.findIndex((c) => c.id === b.cls);
