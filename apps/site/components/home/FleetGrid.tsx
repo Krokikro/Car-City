@@ -173,12 +173,14 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
     // выбрали класс во всплывшем фильтре — ведём к началу списка; пока страница едет вверх, фильтр не всплывает
     setFloat(false);
     quiet.current = Date.now() + 1600;
-    requestAnimationFrame(() => {
+    // плавная прокрутка обрывается, когда список меняет высоту (пересчёт ScrollTrigger), поэтому переходим сразу,
+    // после того как новый список отрисован
+    setTimeout(() => {
       const f = filterRef.current;
       if (!f) return;
       const head = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
-      scrollTo({ top: f.getBoundingClientRect().top + scrollY - head - 12, behavior: "smooth" });
-    });
+      scrollTo({ top: f.getBoundingClientRect().top + scrollY - head - 12, behavior: "instant" });
+    }, 60);
   };
   const popular = buyOnly ? popularOf(fleet).concat(fleet).filter((c, i, a) => a.indexOf(c) === i).slice(0, Math.max(8, popularOf(fleet).length)) : popularOf(fleet);
   const order = (a: FleetCar, b: FleetCar) => fleetClasses.findIndex((c) => c.id === a.cls) - fleetClasses.findIndex((c) => c.id === b.cls);
