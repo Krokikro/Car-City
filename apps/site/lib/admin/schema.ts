@@ -294,4 +294,10 @@ IF NOT EXISTS (SELECT 1 FROM settings WHERE key='seed_redirects_v4') THEN
   INSERT INTO redirects (from_path, to_path, code, match, note, created_by) VALUES ('^/(en|ky|kk|uz)/(klassyi-avtomobilej|vykup)/komfort-plyus/jac-j7/?$', '/$1/$2/komfort-plyus/chery-arrizo-8', 301, 'regex', 'Jac J7 выведен из парка (переводы)', 'переезд') ON CONFLICT DO NOTHING;
   INSERT INTO settings (key, value) VALUES ('seed_redirects_v4', 'true');
 END IF;
+IF NOT EXISTS (SELECT 1 FROM settings WHERE key='seed_redirects_v5') THEN
+  -- Две статьи о локализации такси объединены (29.11.2026): новая влита в старую «Список машин для такси 2026», переводы — тоже
+  INSERT INTO redirects (from_path, to_path, code, match, note, created_by) VALUES ('/novosti/lokalizaciya-taksi-2026-kakie-avtomobili-podhodyat', '/novosti/spisok-mashin-dlya-taksi-2026-polnyij-razbor-trebovaniya-spisok-modelej-sravnenie-i-prognoz-ryinka', 301, 'exact', 'Статьи о локализации объединены', 'переезд') ON CONFLICT DO NOTHING;
+  INSERT INTO redirects (from_path, to_path, code, match, note, created_by) VALUES ('^/(en|ky|kk|uz)/novosti/lokalizaciya-taksi-2026-kakie-avtomobili-podhodyat/?$', '/$1/novosti/spisok-mashin-dlya-taksi-2026-polnyij-razbor-trebovaniya-spisok-modelej-sravnenie-i-prognoz-ryinka', 301, 'regex', 'Статьи о локализации объединены (переводы)', 'переезд') ON CONFLICT DO NOTHING;
+  INSERT INTO settings (key, value) VALUES ('seed_redirects_v5', 'true');
+END IF;
 END $$;`;
