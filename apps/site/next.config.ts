@@ -38,6 +38,8 @@ const config: NextConfig = {
             // админка: не в поиск, не в кэш, не во фрейм чужого сайта
             { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }, { key: "X-Frame-Options", value: "SAMEORIGIN" }] },
             ...["video", "cars", "cars-light", "cars-light-a", "pages", "news", "news-light", "team", "owners", "brand", "steps", "classes"].map((d) => ({ source: `/${d}/:file*`, headers: media })),
+            // тот же файл с номером сборки (?v=…) не меняется никогда: новый выпуск даёт новый адрес — храним год (оптимизация 29.11.2026)
+            ...["video", "cars", "cars-light", "cars-light-a", "pages", "news", "news-light", "team", "owners", "brand", "steps", "classes", "promo"].map((d) => ({ source: `/${d}/:file*`, has: [{ type: "query" as const, key: "v" }], headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] })),
           ];
         },
       }),
