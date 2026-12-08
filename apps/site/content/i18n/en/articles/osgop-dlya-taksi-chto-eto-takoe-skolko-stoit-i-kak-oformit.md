@@ -4,6 +4,7 @@ slug: osgop-dlya-taksi-chto-eto-takoe-skolko-stoit-i-kak-oformit
 title: "OSGOP for taxis: how to get it, how much it costs and what to know about this mandatory insurance"
 h1: "OSGOP for taxis: what it is, how much it costs and how to get it"
 date: 05.05.2026
+updated: 08.12.2026
 description: "We explain what OSGOP for taxis is, who needs it, how much the policy costs and how to get it the right way. We cover the key legal requirements and the details of carrier insurance."
 note: "WebFetch не отдал H1 и вводный абзац; h1 взят из карточки на /novosti, title — из ответа WebFetch. Сверить с сайтом."
 ---
@@ -34,7 +35,7 @@ Paying the professional income tax doesn't cancel a carrier's duties. If somethi
 
 The insurance contract covers three types of damage. The payout limits are set by Art. 8 of Law No. 67‑FZ. A carrier can choose any licensed insurer, but the compensation amounts are the same everywhere:
 
-- Death: a fixed payout of 2 million rubles. The money goes to the heirs or dependants of the deceased.
+- Death: 2 025 000 rubles per passenger. The money goes to the heirs or dependants of the deceased.
 - Harm to health: up to 2 million rubles. The final payout depends on how serious the injuries are and is calculated using a table approved by the Russian Government.
 - Damage to property: up to 23 thousand rubles. Covers damage to personal belongings: a broken phone or laptop, torn clothes or damaged luggage.
 
