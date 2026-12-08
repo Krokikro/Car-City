@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -17,6 +18,8 @@ const buildId = (process.env.RAILWAY_GIT_COMMIT_SHA || process.env.GITHUB_SHA ||
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // кэш страниц — в памяти с ограничением (cache-handler.cjs), а не на диске: боты с мусорными адресами забивали диск сервера
+  ...(staticExport ? {} : { cacheHandler: path.join(typeof __dirname !== "undefined" ? __dirname : process.cwd(), "cache-handler.cjs"), cacheMaxMemorySize: 0 }),
   env: { NEXT_PUBLIC_BUILD_ID: buildId },
   poweredByHeader: false,
   transpilePackages: ["@car-city/i18n"],
