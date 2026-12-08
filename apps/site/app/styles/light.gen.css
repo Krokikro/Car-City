@@ -1250,6 +1250,14 @@
   background: radial-gradient(70% 40% at 85% 0%, rgba(255,183,0,0.1), transparent 70%);
 }
 }
+[data-theme="light"] .mdl-trims-l {
+  color: var(--text-faint);
+}
+[data-theme="light"] .mdl-trims .pill[aria-pressed="true"] {
+  background: var(--cc-signal);
+  color: var(--cc-on-signal);
+  border-color: var(--cc-signal);
+}
 
 /* ── v3.css ── */
 :root[data-theme="light"] {
@@ -1332,6 +1340,14 @@
 }
 [data-theme="light"] .ft-pl {
   color: var(--cc-cyan-text);
+}
+[data-theme="light"] .ft-term {
+  background: rgba(54,211,153,0.12);
+  color: #21ab6f;
+}
+[data-theme="light"] [data-theme="light"] .ft-term {
+  background: rgba(16,150,90,0.1);
+  color: #0d7a4a;
 }
 [data-theme="light"] .ft-pv span:where(.b) {
   color: var(--cc-signal-text);

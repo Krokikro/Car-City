@@ -204,3 +204,14 @@ html[data-gfx="basic"] main .section { clip-path: none !important; }
   .pg-fan-card { position: relative; inset: auto; }
   .pg-fan-card .car-photo, .pg-fan-card picture { display: block; width: 100%; }
 }
+
+/* Комплектации в карточке машины (правка 08.12.2026): показываем цену и таблицу выбранной */
+.mdl-hero[data-trim-sel="0"] [data-trim]:not([data-trim="0"]),
+.mdl-hero[data-trim-sel="1"] [data-trim]:not([data-trim="1"]),
+.mdl-hero[data-trim-sel="2"] [data-trim]:not([data-trim="2"]),
+.mdl-hero[data-trim-sel="3"] [data-trim]:not([data-trim="3"]) { display: none; }
+.mdl-trims { display: grid; gap: 8px; margin: 18px 0 4px; }
+.mdl-trims-l { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+.mdl-trims-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mdl-trims .pill { cursor: pointer; }
+.mdl-trims .pill[aria-pressed="true"] { background: var(--cc-signal); color: var(--cc-on-signal); border-color: var(--cc-signal); }
