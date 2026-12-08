@@ -4,7 +4,7 @@ import { loc } from "@/lib/ui-terms";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { fleet as baseFleet, fleetClasses, popularOf, type FleetCar } from "@/lib/fleet";
-import { saleChips, hasRent, hasBuy } from "@/lib/prices";
+import { saleChips, hasRent, hasBuy, shortTerm } from "@/lib/prices";
 import { SaleChips } from "../SaleChips";
 import type { CarClass } from "@/lib/content";
 import { CarArt } from "../CarArt";
@@ -15,7 +15,16 @@ import { MORE, PROMO } from "@/lib/text-defaults";
 
 
 
-function Price({ label, price, old, t }: { label?: string; price: number; old?: number; t: HomeText["fleet"] }) {
+// подпись минимального срока у грузовых (правка 08.12.2026): «от 3 150 ₽/сутки» — это цена от 30 дней, а взять можно и на сутки
+const TERM: Record<string, (n: number) => string> = {
+  ru: (n) => `аренда от ${n} ${n === 1 ? "суток" : "дней"}`,
+  en: (n) => `rent from ${n} day${n === 1 ? "" : "s"}`,
+  kk: (n) => `жалға ${n} тәуліктен`,
+  ky: (n) => `ижара ${n} суткадан`,
+  uz: (n) => `ijara ${n} kundan`,
+};
+
+function Price({ label, price, old, t, term, lang = "ru" }: { label?: string; price: number; old?: number; t: HomeText["fleet"]; term?: number; lang?: Lang }) {
   return (
     <p className="ft-pr">
       {label && <span className="ft-pl">{label}</span>}
@@ -26,14 +35,16 @@ function Price({ label, price, old, t }: { label?: string; price: number; old?: 
           <span className="ft-per">{t.perDay}</span>
         </span>
       </span>
+      {term && <span className="ft-term">{(TERM[lang] ?? TERM.ru)(term)}</span>}
     </p>
   );
 }
 
 /** Плитка машины — как на странице выкупа: фото целиком, класс, заметные характеристики, цена, две кнопки */
-export function FleetTile({ m, t, lang, i = 0, priority = false, buyOnly = false }: { m: FleetCar; t: HomeText["fleet"]; lang: Lang; i?: number; priority?: boolean; buyOnly?: boolean }) {
-  // на странице выкупа — только цена и кнопка выкупа
-  const rent = !buyOnly && hasRent(m), buy = hasBuy(m);
+export function FleetTile({ m, t, lang, i = 0, priority = false, buyOnly = false, rentOnly = false }: { m: FleetCar; t: HomeText["fleet"]; lang: Lang; i?: number; priority?: boolean; buyOnly?: boolean; rentOnly?: boolean }) {
+  // на странице выкупа — только цена и кнопка выкупа, на странице «Аренда для ИП» — только аренда
+  const rent = !buyOnly && hasRent(m), buy = !rentOnly && hasBuy(m);
+  const term = rent ? shortTerm(m) : undefined;
   const link = href(rent ? m.rent : m.buy, lang);
   const chips = saleChips(m, lang);
   const sale = false && chips.length > 0;
@@ -65,9 +76,9 @@ export function FleetTile({ m, t, lang, i = 0, priority = false, buyOnly = false
           </ul>
         )}
         <div className="ft-prices">
-          {single ? <Price price={rent ? m.price : (m.buyPrice ?? m.price)} old={rent ? m.old : m.buyOld} t={t} /> : (
+          {single ? <Price price={rent ? m.price : (m.buyPrice ?? m.price)} old={rent ? m.old : m.buyOld} t={t} term={term} lang={lang} /> : (
             <>
-              <Price label={t.priceRent} price={m.price} old={m.old} t={t} />
+              <Price label={t.priceRent} price={m.price} old={m.old} t={t} term={term} lang={lang} />
               <Price label={t.priceBuy} price={m.buyPrice ?? m.price} old={m.buyOld} t={t} />
             </>
           )}
@@ -127,8 +138,8 @@ type View = "popular" | "all" | CarClass;
 // Автопарк на главной: фильтр классов виден сразу. «Популярные» — по две модели из каждого класса,
 // класс — только его машины, «Все» — весь парк по порядку классов. Между машинами — две промо-карточки.
 // buyOnly — каталог на странице «Авто под выкуп»: только машины с выкупом, цены и кнопки выкупа, без промо «бонус за друга».
-export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeText["fleet"]; lang: Lang; cars?: FleetCar[]; buyOnly?: boolean; title?: string }) {
-  const fleet = (cars ?? baseFleet).filter((c) => !buyOnly || hasBuy(c));
+export function FleetGrid({ t, lang, cars, buyOnly = false, rentOnly = false, title }: { t: HomeText["fleet"]; lang: Lang; cars?: FleetCar[]; buyOnly?: boolean; rentOnly?: boolean; title?: string }) {
+  const fleet = (cars ?? baseFleet).filter((c) => (!buyOnly || hasBuy(c)) && (!rentOnly || hasRent(c)));
   const m = patched("fleet-x", lang, MORE[lang] ?? MORE.ru);
   const [view, setView] = useState<View>("popular");
   const sec = useRef<HTMLElement>(null);
@@ -182,7 +193,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
       scrollTo({ top: f.getBoundingClientRect().top + scrollY - head - 12, behavior: "instant" });
     }, 60);
   };
-  const popular = buyOnly ? popularOf(fleet).concat(fleet).filter((c, i, a) => a.indexOf(c) === i).slice(0, Math.max(8, popularOf(fleet).length)) : popularOf(fleet);
+  const popular = buyOnly || rentOnly ? popularOf(fleet).concat(fleet).filter((c, i, a) => a.indexOf(c) === i).slice(0, Math.max(8, popularOf(fleet).length)) : popularOf(fleet);
   const order = (a: FleetCar, b: FleetCar) => fleetClasses.findIndex((c) => c.id === a.cls) - fleetClasses.findIndex((c) => c.id === b.cls);
   const shown = view === "popular" ? popular : view === "all" ? [...fleet].sort(order) : fleet.filter((f) => f.cls === view);
   const classes = fleetClasses.filter((c) => fleet.some((f) => f.cls === c.id));
@@ -193,7 +204,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
   ];
   // промо-карточки: после 4-й машины и ближе к концу; в отдельном классе — одна, «под заказ», в конце
   const items: ({ car: FleetCar } | { promo: "order" | "friend" })[] = shown.map((car) => ({ car }));
-  if (buyOnly) items.splice(Math.min(4, items.length), 0, { promo: "order" });
+  if (buyOnly || rentOnly) items.splice(Math.min(4, items.length), 0, { promo: "order" });
   else if (view === "popular" || view === "all") {
     items.splice(Math.min(4, items.length), 0, { promo: "order" });
     items.splice(Math.min(9, items.length), 0, { promo: "friend" });
@@ -225,7 +236,7 @@ export function FleetGrid({ t, lang, cars, buyOnly = false, title }: { t: HomeTe
         </div>
         <div className="ft-grid" key={view}>
           {items.map((it, i) => "car" in it
-            ? <FleetTile key={it.car.slug} m={it.car} t={t} lang={lang} i={i} priority={false} buyOnly={buyOnly} />
+            ? <FleetTile key={it.car.slug} m={it.car} t={t} lang={lang} i={i} priority={false} buyOnly={buyOnly} rentOnly={rentOnly} />
             : <PromoTile key={it.promo} kind={it.promo} lang={lang} i={i} />)}
           {view === "popular" && (
             <button type="button" className="ft ft-more" onClick={() => setView("all")} style={{ ["--i" as string]: items.length }}>
