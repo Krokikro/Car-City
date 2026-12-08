@@ -603,7 +603,7 @@ Our fleet commission is 4%. That's one of the most driver-friendly offers among 
 
 ### What is the minimum rental period?
 
-The minimum rental period for any of our cars is 30 days
+For taxi work (passenger cars) the minimum rental period is 30 days. Vans and delivery cars can be rented for a short term — from 1 day: the price depends on the term (1–2 days, 3–7, 8–15, 16–29 and from 30 days)
 
 ### Can I work with another taxi fleet?
 
