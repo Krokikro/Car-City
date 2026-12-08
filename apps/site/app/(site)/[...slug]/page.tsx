@@ -11,6 +11,7 @@ import { siteReviews } from "@/lib/reviews";
 import { ReviewsWall } from "@/components/page/ReviewsWall";
 import { fleet, type FleetCar } from "@/lib/fleet";
 import { saleChips, hasRent, hasBuy } from "@/lib/prices";
+import { trimsOf } from "@/lib/trims";
 import { syncPriceTables } from "@/lib/price-sync";
 import { carImages } from "@/lib/car-images";
 import { Header } from "@/components/Header";
@@ -131,6 +132,7 @@ function eyebrowOf(doc: Doc, lang: Lang) {
 }
 
 // Цена «от …» в шапке модели, когда её нет во вступлении страницы (у части арендных моделей она стояла в блоке «Детали»)
+const IP_CATALOG: Partial<Record<Lang, string>> = { ru: "Автомобили в аренду для ИП", en: "Cars for rent for sole proprietors", kk: "ЖК үшін жалға көліктер", ky: "ЖИ үчүн ижарага унаалар", uz: "YaTT uchun ijaraga avtomobillar" };
 const SIMILAR_RE = /^(Похожие авто|Similar cars|Ұқсас көліктер|Окшош унаалар|Oʻxshash avtomobillar)/i;
 const SIMILAR_T: Partial<Record<Lang, string>> = { ru: "Похожие авто", en: "Similar cars", kk: "Ұқсас көліктер", ky: "Окшош унаалар", uz: "Oʻxshash avtomobillar" };
 
@@ -222,7 +224,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         {doc.kind === "article" ? (
           <ArticleView doc={doc} p={p} lang={lang} updatedAt={ov.updated.get(pageKey(lang, doc.path.toLowerCase()))} comments={await commentsOf(doc.path)} related={articles(lang, ov).filter((a) => a.path !== doc.path).sort((a, b) => (b.date ?? "").split(".").reverse().join("").localeCompare((a.date ?? "").split(".").reverse().join(""))).slice(0, 3).map((a) => ({ path: a.path, h1: a.h1, date: a.date }))} />
         ) : isModel ? (
-          <ModelHero h1={doc.h1} name={name} slug={car?.slug ?? ""} cls={doc.cls} mode={doc.mode} twin={twin} path={doc.path} crumbs={p.crumbs} specs={p.intro.specs} price={modelPrice(car, doc.mode, lang) ?? p.intro.price} oldPrice={car ? (doc.mode === "vykup" ? car.buyOld : car.old) : undefined} chips={car ? saleChips(car, lang, doc.mode === "vykup" ? "buy" : "rent") : []} btns={p.intro.btns.length ? p.intro.btns : [{ label: ui(lang).modelStart, href: "#zayavka" }]} gallery={doc.gallery} lang={lang} panels={modelPanels(p, car, doc.cls ? ui(lang).cls[doc.cls] ?? undefined : undefined, doc.mode, lang)} />
+          <ModelHero h1={doc.h1} name={name} slug={car?.slug ?? ""} cls={doc.cls} mode={doc.mode} twin={twin} path={doc.path} crumbs={p.crumbs} specs={p.intro.specs} price={modelPrice(car, doc.mode, lang) ?? p.intro.price} oldPrice={car ? (doc.mode === "vykup" ? car.buyOld : car.old) : undefined} chips={car ? saleChips(car, lang, doc.mode === "vykup" ? "buy" : "rent") : []} btns={p.intro.btns.length ? p.intro.btns : [{ label: ui(lang).modelStart, href: "#zayavka" }]} gallery={doc.gallery} lang={lang} panels={modelPanels(p, car, doc.cls ? ui(lang).cls[doc.cls] ?? undefined : undefined, doc.mode, lang)} trims={trimsOf(car, doc.mode, lang)} />
         ) : (
           <PageHero eyebrow={eyebrowOf(doc, lang)} h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={list || own ? [] : p.intro.paras} btns={p.intro.btns} introHtml={list || own ? "" : p.intro.html} cars={heroCars(doc)} lang={lang} video={classVideo} stats={heroStats(doc, heroCars(doc), lang)} count={doc.path === "/novosti" ? articles(lang, ov).length : undefined} />
         )}
@@ -244,7 +246,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
               return (
                 <Fragment key={i}>
                   {/* «Авто под выкуп»: каталог как на главной — сначала популярные, остальные по фильтру классов */}
-                  {vykup ? <FleetGrid t={homeText(lang).fleet} lang={lang} cars={fleet.map((c) => ({ ...c }))} buyOnly title={ui(lang).vykupCatalog} /> : <CarCards groups={b.groups} lang={lang} />}
+                  {vykup ? <FleetGrid t={homeText(lang).fleet} lang={lang} cars={fleet.map((c) => ({ ...c }))} buyOnly title={ui(lang).vykupCatalog} />
+                    // «Аренда такси для ИП»: каталог аренды — цены и кнопки аренды (раньше карточки вели на выкуп, правка 08.12.2026)
+                    : ipPage ? <FleetGrid t={homeText(lang).fleet} lang={lang} cars={fleet.map((c) => ({ ...c }))} rentOnly title={IP_CATALOG[lang] ?? IP_CATALOG.ru} />
+                    : <CarCards groups={b.groups} lang={lang} />}
                   {/* «Аренда такси для ИП»: требования к водителям сразу под машинами */}
                   {ipPage && !reqDone && (reqDone = true) && <Requirements req={homeText(lang).requirements} />}
                 </Fragment>
