@@ -603,7 +603,7 @@ Taksoparkimiz komissiyasi 4% ni tashkil qiladi. Bu taksi uchun avtomobil ijarasi
 
 ### Eng qisqa ijara muddati qancha?
 
-Istalgan avtomobilimizning eng qisqa ijara muddati 30 kun
+Taksida ishlash uchun (yengil avtomobillar) eng qisqa ijara muddati — 30 kun. Yuk va yetkazib berish avtomobillarini qisqa muddatga — 1 kundan olish mumkin: narx muddatga bog‘liq (1–2 kun, 3–7, 8–15, 16–29 va 30 kundan)
 
 ### Boshqa taksoparkda ishlash mumkinmi?
 
