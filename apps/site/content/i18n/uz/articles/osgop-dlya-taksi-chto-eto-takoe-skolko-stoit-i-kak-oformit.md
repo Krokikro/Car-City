@@ -4,6 +4,7 @@ slug: osgop-dlya-taksi-chto-eto-takoe-skolko-stoit-i-kak-oformit
 title: "Taksi uchun OSGOP: majburiy sugʻurtani rasmiylashtirish, narxi va xususiyatlari"
 h1: "Taksi uchun OSGOP: bu nima, qancha turadi va qanday rasmiylashtiriladi"
 date: 05.05.2026
+updated: 08.12.2026
 description: "Taksi uchun OSGOP nima ekanini, u kimga kerakligini, polis qancha turishini va uni qanday toʻgʻri rasmiylashtirishni koʻrib chiqamiz. Qonunchilikning asosiy talablari va tashuvchilarni sugʻurtalash nozikliklarini tushuntiramiz."
 note: "WebFetch не отдал H1 и вводный абзац; h1 взят из карточки на /novosti, title — из ответа WebFetch. Сверить с сайтом."
 ---
@@ -34,7 +35,7 @@ Professional daromad soligʻi toʻlovchisi maqomi tashuvchi majburiyatlarini bek
 
 Sugʻurta shartnomasi zararning uch turini qoplaydi. Toʻlov limitlari № 67‑FZ ning 8-moddasida belgilangan. Tashuvchi istalgan litsenziyali sugʻurtachini tanlashi mumkin, lekin qoplash summalari hamma joyda bir xil boʻladi:
 
-- Hayotga zarar — 2 mln rubl qatʼiy toʻlov. Pulni halok boʻlganning merosxoʻrlari yoki qaramogʻidagilar oladi.
+- Hayotga zarar — bir yoʻlovchiga 2 025 000 rubl. Pulni halok boʻlganning merosxoʻrlari yoki qaramogʻidagilar oladi.
 - Sogʻliqqa zarar — 2 mln rublgacha. Yakuniy toʻlov jarohatlar ogʻirligiga qarab belgilanadi va RF Hukumati tasdiqlagan toʻlovlar jadvali boʻyicha hisoblanadi.
 - Mol-mulkka zarar — 23 ming rublgacha. Shaxsiy buyumlarga yetkazilgan zararni qoplaydi: singan telefon, noutbuk, yirtilgan kiyim yoki shikastlangan yuk.
 
