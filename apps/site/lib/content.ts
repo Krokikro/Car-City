@@ -86,7 +86,7 @@ export const models: Model[] = [
   { slug: "omoda-s5", name: "Omoda S5", cls: "komfort", engine: "1.5 АКПП", rentFrom: 2000, buyoutFrom: 2342, src: "galery_1.470d58934fe7dcc7c1ce0bec385f13c6.webP" },
   { slug: "belgee-x50", name: "Belgee X50", cls: "komfort", engine: "1.5 АКПП", rentFrom: 2400, buyoutFrom: 2813, src: "1779871454282-019e689a-8084-712a-9a88-52e0a0f26c2a.2011a68be1cf41027f5dfe4808290820.webP" },
   { slug: "chery-tiggo-7-pro", name: "Chery Tiggo 7 Pro", cls: "komfort-plus", engine: "1.5 АКПП", rentFrom: 2600, buyoutFrom: 2511, src: "chery-tiggo-7-pro-sajt.d8b2e6a8fec082c2f3f75da8a3eeb859.webP" },
-  { slug: "exeed-lx", name: "Exeed LX 2023", cls: "komfort-plus", engine: "1.5 АКПП", rentFrom: 2600, buyoutFrom: 2836, src: "exeed-lx1.d8b2e6a8fec082c2f3f75da8a3eeb859.webP" },
+  { slug: "exeed-lx", name: "Exeed LX 2023", cls: "komfort-plus", engine: "1.5 вариатор", rentFrom: 2600, buyoutFrom: 2836, src: "exeed-lx1.d8b2e6a8fec082c2f3f75da8a3eeb859.webP" },
   { slug: "haval-f7", name: "Haval F7", cls: "komfort-plus", engine: "1.6 АКПП", rentFrom: 2600, buyoutFrom: 2836, src: "havalf7.d8b2e6a8fec082c2f3f75da8a3eeb859.webP" },
   { slug: "geely-atlas-pro", name: "Geely Atlas Pro", cls: "komfort-plus", engine: "1.5 АКПП", rentFrom: 2600, buyoutFrom: 2900, src: "atlas-sajt.d8b2e6a8fec082c2f3f75da8a3eeb859.webP" },
   { slug: "chery-arrizo-8", name: "Chery Arrizo 8", cls: "komfort-plus", engine: "1.6T робот", rentFrom: 2600, buyoutFrom: 3878, src: "chery-arrizo-8-640.webp" },

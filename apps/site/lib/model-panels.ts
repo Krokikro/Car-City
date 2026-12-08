@@ -47,15 +47,15 @@ const H: Record<string, { sched: string; term: string; dep: string; pay: string;
 };
 
 /** Таблица цен машины из единого источника (lib/prices.ts): аренда по графикам/срокам или выкуп без выкупного платежа */
-export function priceTable(car: FleetCar, mode: "arenda" | "vykup" | undefined, lang = "ru"): PriceTable | undefined {
+export function priceTable(car: FleetCar, mode: "arenda" | "vykup" | undefined, lang = "ru", given?: PriceRow[]): PriceTable | undefined {
   const h = H[lang] ?? H.ru;
   if (mode === "vykup") {
-    const rows = buyRows(car);
+    const rows = given ?? buyRows(car);
     if (!rows.length) return undefined;
     const dep = rows.some((r) => r.dep);
     return { head: dep ? [h.dep, h.term, h.pay] : [h.term, h.pay], rows: rows.map((r) => (dep ? [r.dep ? `${fmt(r.dep)}&nbsp;₽` : "—", loc(lang, r.k), cell(r)] : [loc(lang, r.k), cell(r)])) };
   }
-  const rows = rentRows(car);
+  const rows = given ?? rentRows(car);
   if (!rows.length) return undefined;
   const truck = rows.some((r) => r.dep);
   return { head: [truck ? h.term : h.sched, h.perDay], rows: rows.map((r) => [loc(lang, r.k), cell(r)]) };
