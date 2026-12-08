@@ -7,9 +7,14 @@ import { ui } from "@/lib/ui";
 import type { Panels } from "@/lib/model-panels";
 import type { SaleChip } from "@/lib/prices";
 import { company } from "@/lib/content";
+import type { TrimView } from "@/lib/trims";
+import type { PriceTable } from "@/lib/model-panels";
+import { TrimPicker } from "./TrimPicker";
 
 // Кнопка «Забронировать через бота» в карточках аренды (правка 20.11.2026). Ссылка — админка: Контакты → «Бот для бронирования».
 const BOT_T: Record<string, string> = { ru: "Забронировать через бота", en: "Book via Telegram bot", ky: "Бот аркылуу брондоо", kk: "Бот арқылы брондау", uz: "Bot orqali bron qilish" };
+
+const TRIM_T: Record<string, string> = { ru: "Комплектация", en: "Trim", ky: "Комплектация", kk: "Жинақтама", uz: "Komplektatsiya" };
 
 // значки к строкам «Деталей»: по названию характеристики
 const DETAIL_ICONS: [RegExp, string][] = [
@@ -28,14 +33,15 @@ const DetailIco = ({ k }: { k: string }) => {
 
 export function ModelHero(p: {
   h1: string; name: string; slug: string; cls?: string; mode?: "arenda" | "vykup"; twin?: string; path: string;
-  crumbs: string[]; specs: string[]; price?: string; oldPrice?: number; chips?: SaleChip[]; btns: Btn[]; gallery: string[]; lang?: Lang; panels?: Panels;
+  crumbs: string[]; specs: string[]; price?: string; oldPrice?: number; chips?: SaleChip[]; btns: Btn[]; gallery: string[]; lang?: Lang; panels?: Panels; trims?: TrimView[];
 }) {
   const lang = p.lang ?? "ru";
   const t = ui(lang);
   const priceNum = p.price?.match(/(\d[\d\s]*\d|\d)/)?.[1].replace(/\s/g, "");
   const priceTail = p.price?.replace(/^[^\d]*[\d\s]+/, "").trim();
+  const trims = p.trims && p.trims.length > 1 ? p.trims : undefined;
   return (
-    <section className="mdl-hero" aria-labelledby="pg-h1">
+    <section className="mdl-hero" aria-labelledby="pg-h1" data-trim-sel={trims ? 0 : undefined}>
       <div className="mdl-glow" aria-hidden="true" />
       <div className="wrap mdl-grid">
         <div className="mdl-copy">
@@ -54,14 +60,22 @@ export function ModelHero(p: {
               {p.specs.map((s) => <li key={s}>{s}</li>)}
             </ul>
           )}
+          {trims && <TrimPicker names={trims.map((x) => x.name)} label={TRIM_T[lang] ?? TRIM_T.ru} />}
           {p.price && (
-            <p className="mdl-price" data-reveal>
+            <p className="mdl-price" data-reveal data-trim={trims ? 0 : undefined}>
               {t.from && <span className="mono">{t.from}</span>}
               {priceNum ? <span className="b" data-count={priceNum} data-suffix=" ₽">{Number(priceNum).toLocaleString("ru-RU")} ₽</span> : <span className="b">{p.price}</span>}
               {priceTail && <small>{priceTail.replace(/^₽\s*/, "")}</small>}
               {p.oldPrice && priceNum && p.oldPrice > Number(priceNum) ? <s className="mdl-old">{p.oldPrice.toLocaleString("ru-RU")} ₽</s> : null}
             </p>
           )}
+          {p.price && trims?.slice(1).map((x, k) => (
+            <p key={x.name} className="mdl-price" data-trim={k + 1}>
+              {t.from && <span className="mono">{t.from}</span>}
+              <span className="b">{x.price.toLocaleString("ru-RU")} ₽</span>
+              {priceTail && <small>{priceTail.replace(/^₽\s*/, "")}</small>}
+            </p>
+          ))}
           {p.chips && p.chips.length > 0 && (
             <p className="mdl-sales">{p.chips.map((c) => <span key={c.text} className={`ft-sale mdl-sale sale-${c.kind}`}><i aria-hidden="true">%</i>{c.text}</span>)}</p>
           )}
@@ -80,14 +94,9 @@ export function ModelHero(p: {
           {p.panels.price && (
             <section className="mp mp-price" aria-label={loc(lang, "Цена")}>
               <p className="mp-title mono">{loc(lang, p.mode === "vykup" ? "Условия выкупа" : "Цена аренды")}</p>
-              <table>
-                <thead><tr>{p.panels.price.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-                <tbody>
-                  {p.panels.price.rows.map((r, i) => (
-                    <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row" dangerouslySetInnerHTML={{ __html: c }} /> : <td key={j} dangerouslySetInnerHTML={{ __html: c }} />))}</tr>
-                  ))}
-                </tbody>
-              </table>
+              {trims
+                ? trims.map((x, k) => <PriceTbl key={x.name} tb={k === 0 ? p.panels!.price! : x.table ?? p.panels!.price!} trim={k} />)
+                : <PriceTbl tb={p.panels.price} />}
             </section>
           )}
           {p.panels.details.length > 0 && (
@@ -101,5 +110,18 @@ export function ModelHero(p: {
         </div>
       )}
     </section>
+  );
+}
+
+function PriceTbl({ tb, trim }: { tb: PriceTable; trim?: number }) {
+  return (
+    <table data-trim={trim}>
+      <thead><tr>{tb.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+      <tbody>
+        {tb.rows.map((r, i) => (
+          <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row" dangerouslySetInnerHTML={{ __html: c }} /> : <td key={j} dangerouslySetInnerHTML={{ __html: c }} />))}</tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
