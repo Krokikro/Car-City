@@ -300,4 +300,9 @@ IF NOT EXISTS (SELECT 1 FROM settings WHERE key='seed_redirects_v5') THEN
   INSERT INTO redirects (from_path, to_path, code, match, note, created_by) VALUES ('^/(en|ky|kk|uz)/novosti/lokalizaciya-taksi-2026-kakie-avtomobili-podhodyat/?$', '/$1/novosti/spisok-mashin-dlya-taksi-2026-polnyij-razbor-trebovaniya-spisok-modelej-sravnenie-i-prognoz-ryinka', 301, 'regex', 'Статьи о локализации объединены (переводы)', 'переезд') ON CONFLICT DO NOTHING;
   INSERT INTO settings (key, value) VALUES ('seed_redirects_v5', 'true');
 END IF;
+IF NOT EXISTS (SELECT 1 FROM settings WHERE key='seed_redirects_v6') THEN
+  -- У Lada Largus появилась аренда (08.12.2026): старый редирект со страницы аренды на выкуп выключаем
+  UPDATE redirects SET active = false WHERE match = 'exact' AND lower(from_path) = '/klassyi-avtomobilej/gruzovoy/lada-largus';
+  INSERT INTO settings (key, value) VALUES ('seed_redirects_v6', 'true');
+END IF;
 END $$;`;
