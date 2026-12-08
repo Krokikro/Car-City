@@ -63,7 +63,7 @@ The cabin is finished with quality materials, the dashboard is digital and the c
 ## Technical specifications
 
 - Engine – 1.6-litre turbo, 150 hp
-- Gearbox – 7‑speed robotised (DCT)
+- Gearbox – CVT (variator)
 - Drive – front-wheel (all-wheel drive versions available)
 - 0 to 100 km/h – about 10 seconds
 - Top speed – up to 200 km/h
