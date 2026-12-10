@@ -37,6 +37,16 @@ Uzatmalar qutisi: Avtomat
 
 [Sotib olish](https://car-city.pro/vykup/komfort/omoda-s-5)
 
+## Geely Coolray
+
+Dvigatel hajmi: 1,5 l Turbo
+
+Uzatmalar qutisi: Robot
+
+2311 ₽/kundan
+
+[Sotib olish](https://car-city.pro/vykup/komfort/geely-coolray)
+
 ![avtomobil rasmi](https://car-city.pro/assets/components/phpthumbof/cache/galery_1.470d58934fe7dcc7c1ce0bec385f13c6.webP)
 
 ## Chery Chery Tiggo 4

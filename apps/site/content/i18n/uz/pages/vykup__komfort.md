@@ -26,6 +26,12 @@ source: "WebFetch, извлечено 2026-10-05; текст дословный,
 
 [Sotib olish](https://car-city.pro/vykup/komfort/omoda-s-5)
 
+## Geely Coolray
+
+2311₽/kundan
+
+[Sotib olish](https://car-city.pro/vykup/komfort/geely-coolray)
+
 ![avtomobil rasmi](https://car-city.pro/assets/components/phpthumbof/cache/galery_1.0b7e9ad0e27884dfbfe2415a8cae4c43.webP)
 
 ## Chery Tiggo 4
