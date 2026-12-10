@@ -13,8 +13,8 @@ const OPTS: Record<string, CarPhotoOpts> = {
   "chery-arrizo-8": { avif: true, lit: true, shots: ["front", "rear", "side", "interior"] },
   "jetour-x70-plus": { avif: true, lit: true, shots: ["front", "rear", "side"] },
   "geely-preface": { avif: true, lit: true, shots: ["front", "side", "interior"] },
-  // Добавлен 10.12.2026: фото в фирменной ливрее сделаны в Higgsfield по фото машины парка, салон — реальное фото. Слоя с фарами пока нет.
-  "geely-coolray": { avif: true, lit: false, shots: ["front", "rear", "side", "interior"] },
+  // Добавлен 10.12.2026: фото в фирменной ливрее сделаны в Higgsfield по фото машины парка, салон — реальное фото. Слой с фарами (-lit) собран по фарам и ходовым огням этой машины (10.12.2026).
+  "geely-coolray": { avif: true, lit: true, shots: ["front", "rear", "side", "interior"] },
 };
 
 export const photoOpts = (slug: string): CarPhotoOpts => OPTS[slug] ?? { avif: true, lit: true };
