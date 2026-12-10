@@ -1,3 +1,4 @@
+// 10.12.2026: добавлен Geely Coolray (комфорт, только выкуп; две комплектации — Comfort 2023 и Flagship 2022, см. lib/trims.ts).
 // 17.11.2026: Jac J7 выведен из парка; добавлены Chery Arrizo 8 (аренда и выкуп), Jetour X70 Plus и Geely Preface (только выкуп), цены выкупа — как у Jetour Dashing.
 // Автопарк с главной car-city.pro: порядок, цены «от … ₽/сутки», ссылки и фото — как на сайте (2026-10-05).
 // rent/buy — исходные адреса страниц, сохраняем их один в один ради SEO.
@@ -40,6 +41,7 @@ export const fleet: FleetCar[] = [
   {"slug": "chery-tiggo-4-pro", "name": "Chery Tiggo 4 Pro", "cls": "komfort", "price": 2000, "engine": "1,5 л", "gearbox": "Автомат", "rent": "/klassyi-avtomobilej/komfort/chery-tiggo-4-pro", "buy": "/vykup/komfort/chery-tiggo-4-pro", "img": "galery_1.1f10554a7a159c40bc2095e910274595.webP", "off": 22},
   {"slug": "omoda-s-5", "name": "Omoda S5", "cls": "komfort", "price": 2000, "engine": "1,5 л", "gearbox": "Автомат", "rent": "/klassyi-avtomobilej/komfort/omoda-s-5", "buy": "/vykup/komfort/omoda-s-5", "img": "galery_1.470d58934fe7dcc7c1ce0bec385f13c6.webP", "off": 22},
   {"slug": "chery-tiggo-4", "name": "Chery Tiggo 4", "cls": "komfort", "price": 2000, "engine": "1,5 л", "gearbox": "Автомат", "rent": "/klassyi-avtomobilej/komfort/chery-tiggo-4", "buy": "/vykup/komfort/chery-tiggo-4", "img": "galery_1.0b7e9ad0e27884dfbfe2415a8cae4c43.webP", "off": 29},
+  {"slug": "geely-coolray", "name": "Geely Coolray", "cls": "komfort", "price": 2311, "engine": "1,5 л Turbo", "gearbox": "Робот", "buy": "/vykup/komfort/geely-coolray", "img": "geely-coolray-640.webp"},
   {"slug": "exeed-lx-2023", "name": "Exeed LX 2023", "cls": "komfort-plus", "price": 2600, "engine": "1,5 л", "gearbox": "Вариатор", "rent": "/klassyi-avtomobilej/komfort-plyus/exeed-lx-2023", "buy": "/vykup/komfort-plyus/exeed-lx-2023", "img": "exeed-lx1.d8b2e6a8fec082c2f3f75da8a3eeb859.webP", "badge": "Супер-скидка"},
   {"slug": "chery-arrizo-8", "name": "Chery Arrizo 8", "cls": "komfort-plus", "price": 2600, "engine": "1,6 л Turbo", "gearbox": "Робот", "rent": "/klassyi-avtomobilej/komfort-plyus/chery-arrizo-8", "buy": "/vykup/komfort-plyus/chery-arrizo-8", "img": "chery-arrizo-8-640.webp"},
   {"slug": "haval-f7", "name": "Haval F7", "cls": "komfort-plus", "price": 2600, "engine": "1,6 л", "gearbox": "Автомат", "rent": "/klassyi-avtomobilej/komfort-plyus/haval-f7", "buy": "/vykup/komfort-plyus/haval-f7", "img": "havalf7.d8b2e6a8fec082c2f3f75da8a3eeb859.webP"},
@@ -88,7 +90,7 @@ export const POPULAR = [
 ];
 
 // Цены выкупа в сутки — из шапок страниц /vykup/... старого сайта (минимальный платёж по графику на 3 года)
-const BUY: Record<string, number> = {"moskvich-3": 2000, "belgee-x50": 2813, "geely-emgrand": 2290, "chery-tiggo-4-pro": 1848, "omoda-s-5": 2342, "chery-tiggo-4": 2022, "exeed-lx-2023": 2836, "chery-arrizo-8": 3878, "haval-f7": 2836, "chery-tiggo-7-pro-max": 3315, "hyundai-sonata": 3200, "kia-k5": 3420, "geely-atlas-pro": 2900, "chery-tiggo-7-pro": 2511, "volkswagen-polo-1.6": 2195, "kia-rio-1.4": 2089, "kia-rio-1.6": 2089, "skoda-rapid-1.6": 2089, "hongqi-h5": 5260, "voyah-dream": 9041, "gac-m8": 7635, "sollers-atlant-19-td": 2813, "sollers-atlant-l3h2-2-7d": 4420, "sollers-argo": 4274, "lada-largus": 2491, "sollers-atlant-sf4-l4": 6329, "lada-granta": 1808, "tenet-t7": 3777, "belgee-x70": 4279, "jetour-dashing": 3878, "jetour-x70-plus": 3878, "geely-preface": 3878};
+const BUY: Record<string, number> = {"geely-coolray": 2311, "moskvich-3": 2000, "belgee-x50": 2813, "geely-emgrand": 2290, "chery-tiggo-4-pro": 1848, "omoda-s-5": 2342, "chery-tiggo-4": 2022, "exeed-lx-2023": 2836, "chery-arrizo-8": 3878, "haval-f7": 2836, "chery-tiggo-7-pro-max": 3315, "hyundai-sonata": 3200, "kia-k5": 3420, "geely-atlas-pro": 2900, "chery-tiggo-7-pro": 2511, "volkswagen-polo-1.6": 2195, "kia-rio-1.4": 2089, "kia-rio-1.6": 2089, "skoda-rapid-1.6": 2089, "hongqi-h5": 5260, "voyah-dream": 9041, "gac-m8": 7635, "sollers-atlant-19-td": 2813, "sollers-atlant-l3h2-2-7d": 4420, "sollers-argo": 4274, "lada-largus": 2491, "sollers-atlant-sf4-l4": 6329, "lada-granta": 1808, "tenet-t7": 3777, "belgee-x70": 4279, "jetour-dashing": 3878, "jetour-x70-plus": 3878, "geely-preface": 3878};
 // У машин со скидкой на аренду старая цена выкупа считается с тем же процентом, округление до 10 ₽
 fleet.forEach((c) => {
   const b = BUY[c.slug];

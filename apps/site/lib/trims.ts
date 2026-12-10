@@ -13,6 +13,7 @@ const TRIMS: Record<string, { rent?: Trim[]; buy?: Trim[] }> = {
   "tenet-t7": { buy: [{ name: "Active 2WD" }, { name: "Prime 2WD", rows: [9256, 6930, 5745, 4681] }, { name: "Active 4WD", rows: [9296, 6960, 5770, 4701] }] },
   "jetour-dashing": { buy: [{ name: "Комфорт" }, { name: "Престиж", rows: [8263, 6187, 5129, 4179] }] },
   "jetour-x70-plus": { buy: [{ name: "Комфорт" }, { name: "Престиж", rows: [9256, 6930, 5745, 4681] }] },
+  "geely-coolray": { buy: [{ name: "Comfort, 2023 год" }, { name: "Flagship, 2022 год", rows: [4966, 3718, 3082, 2511] }] },
   "geely-preface": { buy: [{ name: "Flagship, пробег от 40 тыс. км" }, { name: "Flagship, пробег от 20 тыс. км", rows: [7866, 5889, 4882, 3978] }] },
   "exeed-lx-2023": { buy: [{ name: "Luxury" }, { name: "Luxury, не из-под такси (~60 тыс. км)", rows: [5959, 4462, 3699] }] },
   "belgee-x50": { rent: [{ name: "2024 год" }, { name: "2025 год", rows: [2800, 3270, 3920] }] },
