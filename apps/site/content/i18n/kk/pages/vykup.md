@@ -37,6 +37,16 @@ source: "WebFetch, извлечено 2026-10-05; текст дословный,
 
 [Сатып алу](https://car-city.pro/vykup/komfort/omoda-s-5)
 
+## Geely Coolray
+
+Қозғалтқыш көлемі: 1,5 л Turbo
+
+Беріліс қорабы: Робот
+
+2311 ₽/тәулік бастап
+
+[Сатып алу](https://car-city.pro/vykup/komfort/geely-coolray)
+
 ![көлік суреті](https://car-city.pro/assets/components/phpthumbof/cache/galery_1.470d58934fe7dcc7c1ce0bec385f13c6.webP)
 
 ## Chery Chery Tiggo 4
