@@ -37,6 +37,16 @@ source: "WebFetch, извлечено 2026-10-05; текст дословный,
 
 [Выкупить](https://car-city.pro/vykup/komfort/omoda-s-5)
 
+## Geely Coolray
+
+Объем двигателя: 1,5 л Turbo
+
+Коробка: Робот
+
+от 2311 ₽/сутки
+
+[Выкупить](https://car-city.pro/vykup/komfort/geely-coolray)
+
 ![car Image](https://car-city.pro/assets/components/phpthumbof/cache/galery_1.470d58934fe7dcc7c1ce0bec385f13c6.webP)
 
 ## Chery Chery Tiggo 4
