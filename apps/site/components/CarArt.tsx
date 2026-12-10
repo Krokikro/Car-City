@@ -9,7 +9,7 @@ export function bodyOf(name: string): Body {
   const n = name.toLowerCase();
   if (/sollers|largus/.test(n)) return "van";
   if (/gac m8|voyah/.test(n)) return "minivan";
-  if (/tiggo|haval|exeed|atlas|omoda|belgee|москвич/.test(n)) return "crossover";
+  if (/tiggo|haval|exeed|atlas|omoda|belgee|coolray|москвич/.test(n)) return "crossover";
   return "sedan";
 }
 
