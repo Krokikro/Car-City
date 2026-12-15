@@ -165,7 +165,7 @@ export function ChatWidget() {
                 <p className="chat-msg">{t.ask}</p>
                 <input name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.name} autoComplete="given-name" maxLength={60} />
                 <input name="phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} placeholder={t.phone} required maxLength={20} />
-                <label className="chat-agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required /><span>{t.consent}</span></label>
+                <label className="chat-agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required /><span><a href={company.privacyUrl} target="_blank" rel="noopener">{t.consent}</a></span></label>
                 {err && <p className="chat-err" role="alert">{err}</p>}
                 <div className="chat-form-btns"><button type="submit" className="btn btn-primary btn-sm" disabled={phase === "sending"}>{t.go}</button><button type="button" className="btn btn-ghost btn-sm" onClick={() => setAskOpen(false)}>{t.later}</button></div>
               </form>
