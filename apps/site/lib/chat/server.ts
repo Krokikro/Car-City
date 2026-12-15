@@ -36,7 +36,7 @@ export async function createChat(c: NewChat, firstText: string): Promise<ChatRow
     id: randomUUID().slice(0, 8), at, name: cut(c.name ?? "", 60), phone: cut(c.phone ?? "", 20),
     source: c.channel === "site" ? "chat" : c.channel, page: c.page, lang: c.lang, extra: { message: cut(firstText, 600) },
     first: c.first ?? {}, last: c.last ?? {}, ymClientId: c.ymClientId, device: c.device ?? "desktop", userAgent: c.ua?.slice(0, 300),
-    ip: c.ip ?? "", consent: { pd: true, marketing: false, version: CONSENT_VERSION, at, ip: c.ip ?? "" }, flags: [], origin, chatId: id,
+    ip: c.ip ?? "", consent: { pd: c.channel !== "site", marketing: false, version: CONSENT_VERSION, at, ip: c.ip ?? "" }, flags: [], origin, chatId: id,
   };
   if (c.channel !== "site") {
     // из мессенджера: источник — сам мессенджер, язык — русский, если не сказано иное
@@ -121,14 +121,15 @@ async function deliverOut(chat: ChatRow, text: string): Promise<string | null> {
 }
 
 /** Клиент назвал имя и телефон (в виджете на сайте или поделился контактом в мессенджере) */
-export async function setContact(chat: ChatRow, name?: string, phone?: string, marketing = false) {
+export async function setContact(chat: ChatRow, name?: string, phone?: string, marketing = false, ip = "") {
   const n = cut(name ?? "", 60) || chat.name;
   const p = cut(phone ?? "", 20) || chat.phone;
   await q("UPDATE chats SET name=$2, phone=$3, updated_at=now() WHERE id=$1", [chat.id, n, p]);
   if (chat.lead_id) {
     await q(
-      `UPDATE leads SET data = data || jsonb_build_object('name', $2::text, 'phone', $3::text) || CASE WHEN $4 THEN jsonb_build_object('consent', (data->'consent') || jsonb_build_object('marketing', true)) ELSE '{}'::jsonb END, updated_at=now() WHERE id=$1`,
-      [chat.lead_id, n, p, marketing],
+      // клиент поставил галочку согласия в чате: фиксируем факт, редакцию политики, время и IP (п. 2.3 политики)
+      `UPDATE leads SET data = data || jsonb_build_object('name', $2::text, 'phone', $3::text) || jsonb_build_object('consent', coalesce(data->'consent', '{}'::jsonb) || jsonb_build_object('pd', true, 'version', $5::text, 'at', now(), 'ip', $6::text) || CASE WHEN $4 THEN jsonb_build_object('marketing', true) ELSE '{}'::jsonb END), updated_at=now() WHERE id=$1`,
+      [chat.lead_id, n, p, marketing, CONSENT_VERSION, ip],
     );
   }
   await addSystem(chat.id, `Клиент оставил контакт: ${[n, p].filter(Boolean).join(", ")}`);
