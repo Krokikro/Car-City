@@ -49,7 +49,7 @@ export default async function LeadPage({ params, searchParams }: { params: Promi
             {d.page && <><dt>Страница заявки</dt><dd className="pnl-break">{d.page}</dd></>}
             {(d as Lead & { bitrixId?: number }).bitrixId ? <><dt>Битрикс24</dt><dd>лид № {(d as Lead & { bitrixId?: number }).bitrixId}</dd></> : null}
             {d.flags?.length ? <><dt>Пометки</dt><dd>{d.flags.join(", ")}</dd></> : null}
-            <dt>Согласие ПДн</dt><dd>да, ред. {d.consent?.version}{d.consent?.marketing ? ", реклама: да" : ""}</dd>
+            <dt>Согласие ПДн</dt><dd>{d.consent?.pd === false ? "нет (только сообщение в чате)" : <>да, ред. {d.consent?.version}{d.consent?.at ? `, ${new Date(d.consent.at).toLocaleString("ru-RU")}` : ""}</>}{d.consent?.marketing ? ", реклама: да" : ""}</dd>
           </dl>
         </section>
         <section className="pnl-card">
