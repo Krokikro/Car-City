@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     const phone = normalizePhone(b.phone);
     if (!phone) return NextResponse.json({ ok: false, error: "phone" }, { status: 400 });
     if (!b.consent) return NextResponse.json({ ok: false, error: "consent" }, { status: 400 });
-    await setContact(chat, b.name, phone, Boolean(b.marketing));
+    await setContact(chat, b.name, phone, Boolean(b.marketing), ip);
     return NextResponse.json({ ok: true, messages: [] });
   }
   if (!text) return NextResponse.json({ ok: false, error: "empty" }, { status: 400 });
