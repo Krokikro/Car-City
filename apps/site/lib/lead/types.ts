@@ -2,7 +2,8 @@
 import type { Attribution } from "./source";
 
 /** Версия текста согласия на обработку ПДн. Меняем вместе с текстом (PRD 8.2: версия хранится с согласием). */
-export const CONSENT_VERSION = "2026-10-05";
+// версия текста согласия = редакция политики ПДн (15.12.2026 — новая политика по 152-ФЗ)
+export const CONSENT_VERSION = "2026-12-15";
 
 export const MESSENGERS = ["call", "telegram", "whatsapp", "max"] as const;
 export type Messenger = (typeof MESSENGERS)[number];
@@ -69,7 +70,7 @@ export interface Lead {
   screen?: string;
   userAgent?: string;
   ip: string;
-  consent: { pd: true; marketing: boolean; version: string; at: string; ip: string };
+  consent: { pd: boolean; marketing: boolean; version: string; at: string; ip: string };
   /** Пометки для менеджера: без JS, капча, повтор */
   flags: string[];
   /** Источник: канал для аналитики, первый и последний вход (lib/lead/source.ts) */
