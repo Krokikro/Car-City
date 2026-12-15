@@ -8,15 +8,16 @@ const T = {
     views: "Просмотры", share: "Поделиться", copy: "Скопировать ссылку", copied: "Ссылка скопирована",
     cT: "Комментарии", empty: "Пока нет комментариев — будьте первым.", name: "Ваше имя", text: "Комментарий",
     send: "Отправить", sending: "Отправляем…", done: "Спасибо! Комментарий появится после проверки модератором.",
-    err: "Не получилось отправить. Попробуйте ещё раз чуть позже.", errName: "Укажите имя", errText: "Напишите комментарий", rule: "Комментарии публикуются после проверки. Не оставляйте в тексте телефон и личные данные.",
+    err: "Не получилось отправить. Попробуйте ещё раз чуть позже.", errName: "Укажите имя", errText: "Напишите комментарий", rule: "Комментарии публикуются после проверки. Не оставляйте в тексте телефон и личные данные.", consent: "Согласен на обработку персональных данных и публикацию имени вместе с комментарием", errConsent: "Нужно согласие на обработку персональных данных",
   },
   en: {
     views: "Views", share: "Share", copy: "Copy link", copied: "Link copied",
     cT: "Comments", empty: "No comments yet — be the first.", name: "Your name", text: "Comment",
     send: "Send", sending: "Sending…", done: "Thank you! Your comment will appear after moderation.",
-    err: "Could not send. Please try again later.", errName: "Enter your name", errText: "Write a comment", rule: "Comments are published after moderation. Please do not include phone numbers or personal data.",
+    err: "Could not send. Please try again later.", errName: "Enter your name", errText: "Write a comment", rule: "Comments are published after moderation. Please do not include phone numbers or personal data.", consent: "I agree to personal data processing and publication of my name with the comment", errConsent: "Consent to personal data processing is required",
   },
 };
+const POLICY = "/themes/document/politika-konfedenczialnosti-kar-siti.pdf";
 const tr = (lang: string) => T[(lang === "en" ? "en" : "ru") as L];
 
 /** Счётчик просмотров: +1 один раз за сессию браузера, потом показывает текущее число */
@@ -93,9 +94,10 @@ export function ArticleComments({ path, lang, items }: { path: string; lang: str
     const name = String(fd.get("name") ?? "").trim(), text = String(fd.get("text") ?? "").trim();
     if (name.length < 2) { setErr(t.errName); setState("error"); return; }
     if (text.length < 5) { setErr(t.errText); setState("error"); return; }
+    if (fd.get("consent") !== "on") { setErr(t.errConsent); setState("error"); return; }
     setState("sending"); setErr("");
     try {
-      const r = await fetch("/api/article", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "comment", path, lang, name, text, company_site: String(fd.get("company_site") ?? ""), fill_ms: Date.now() - started.current }) });
+      const r = await fetch("/api/article", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "comment", path, lang, name, text, consent: true, company_site: String(fd.get("company_site") ?? ""), fill_ms: Date.now() - started.current }) });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean };
       if (!r.ok || !j.ok) throw new Error();
       setState("done");
@@ -120,6 +122,7 @@ export function ArticleComments({ path, lang, items }: { path: string; lang: str
           <label className="art-f"><span className="small muted">{t.text}</span><textarea name="text" maxLength={2000} rows={4} required /></label>
           <label className="hp" aria-hidden="true">Website<input name="company_site" tabIndex={-1} autoComplete="off" /></label>
           <p className="small muted">{t.rule}</p>
+          <label className="consent small"><input type="checkbox" name="consent" required /> <span><a href={POLICY} target="_blank" rel="noopener">{t.consent}</a></span></label>
           {state === "error" && err && <p className="art-comments-err small" role="alert">{err}</p>}
           <button className="btn btn-primary" type="submit" disabled={state === "sending"}>{state === "sending" ? t.sending : t.send}</button>
         </form>
