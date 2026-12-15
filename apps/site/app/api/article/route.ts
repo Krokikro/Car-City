@@ -38,6 +38,7 @@ export async function POST(req: Request) {
       const text = str(b.text, COMMENT_LIMITS.text);
       if (name.length < 2) return NextResponse.json({ ok: false, error: "name" }, { status: 400 });
       if (text.length < 5) return NextResponse.json({ ok: false, error: "text" }, { status: 400 });
+      if (b.consent !== true) return NextResponse.json({ ok: false, error: "consent" }, { status: 400 });
       const ok = await addComment(path, str(b.lang, 5), name, text, ip);
       return NextResponse.json({ ok }, { status: ok ? 200 : 503 });
     }
