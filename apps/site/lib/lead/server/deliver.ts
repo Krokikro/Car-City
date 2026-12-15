@@ -56,7 +56,7 @@ export function leadText(lead: Lead, html = false, crm = false): string {
     lead.first.landing && `Страница входа: ${e(lead.first.landing)}`,
     !crm && touchLine(lead.last) && touchLine(lead.last) !== touchLine(lead.first) && `Последний вход: ${e(touchLine(lead.last))}`,
     lead.ymClientId && `ClientID Метрики: ${lead.ymClientId}`,
-    `Согласие ПДн: да, ред. ${lead.consent.version}; реклама: ${lead.consent.marketing ? "да" : "нет"}`,
+    `Согласие ПДн: ${lead.consent.pd ? `да, ред. ${lead.consent.version}` : "пока нет (сообщение в чате)"}; реклама: ${lead.consent.marketing ? "да" : "нет"}`,
     `${lead.at} · IP ${e(lead.ip)} · #${lead.id}`,
   ];
   return lines.filter(Boolean).join("\n");
