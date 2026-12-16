@@ -1363,3 +1363,5 @@ button.owner:hover, button.owner:focus-visible { border-color: rgba(255,183,0,.5
 .mtab-specs dd { margin: 0; color: var(--text); font-weight: 600; text-align: right; }
 @media (max-width: 560px) { .mtab-pill { padding: 11px 16px; font-size: 14px; } .mtab-trim { min-width: 0; flex: 1 1 100%; } }
 .mtab-cmp td .mtab-yes { display: block; margin-inline: auto; }
+.mtab-desc { margin: -8px 0 28px; max-width: 72ch; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; color: var(--text-muted); }
+.mtab-trim span.mono { color: var(--text); opacity: .75; }

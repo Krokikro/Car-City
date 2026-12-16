@@ -2664,6 +2664,12 @@
 [data-theme="light"] .mtab-specs dd {
   color: var(--text);
 }
+[data-theme="light"] .mtab-desc {
+  color: var(--text-muted);
+}
+[data-theme="light"] .mtab-trim span.mono {
+  color: var(--text);
+}
 
 /* ── vykup.css ── */
 [data-theme="light"] .vk-sec::before {
