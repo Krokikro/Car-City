@@ -107,7 +107,7 @@ export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref 
               <p className="mtab-lead">{info.lead}</p>
               {rating && (
                 <div className="mtab-rate">
-                  <div className="mtab-rate-top"><span className="mono">Яндекс Гараж</span><span className="mono">Модель {rating[1]} г.</span></div>
+                  <div className="mtab-rate-top"><span className="mono">Яндекс Гараж</span></div>
                   <div className="mtab-rate-main">
                     <span className="mtab-rate-n">{rating[0].toFixed(2).replace(/0$/, "")}<small> / 5</small></span>
                     <span className="mtab-stars" aria-label={`${rating[0]} из 5`}>{[0, 1, 2, 3, 4].map((s) => <Star key={s} on={Math.max(0, Math.min(1, rating[0] - s))} />)}</span>
@@ -147,6 +147,10 @@ export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref 
             )}
           </div>
           <div className="mtab-trims">{trims.map((t, i) => trimCard(t, i, cmp && multi))}</div>
+          {!(cmp && multi) && (() => {
+            const d = Array.isArray(info.desc) ? info.desc[sel] : info.desc;
+            return d ? <p className="mtab-desc">{d}</p> : null;
+          })()}
           {cmp && multi ? (
             <div className="mtab-cmp">
               <table>
