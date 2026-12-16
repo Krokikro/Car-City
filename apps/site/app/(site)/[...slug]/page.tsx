@@ -11,7 +11,9 @@ import { siteReviews } from "@/lib/reviews";
 import { ReviewsWall } from "@/components/page/ReviewsWall";
 import { fleet, type FleetCar } from "@/lib/fleet";
 import { saleChips, hasRent, hasBuy } from "@/lib/prices";
-import { trimsOf } from "@/lib/trims";
+import { trimsOf, trimRows } from "@/lib/trims";
+import { INFO, LINE, RATINGS } from "@/lib/model-info";
+import { ModelTabs } from "@/components/page/ModelTabs";
 import { syncPriceTables } from "@/lib/price-sync";
 import { carImages } from "@/lib/car-images";
 import { Header } from "@/components/Header";
@@ -195,6 +197,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     } else if (sim) p.blocks.push({ t: "section", title: SIMILAR_T[lang] ?? "Похожие авто", html: sim, figs: [], btns: [] });
   }
 
+  // табы «Об авто / Комплектация / Условия / Характеристики» (правка 16.12.2026) — на русских карточках машин с данными в lib/model-info.ts.
+  // Текст «Об авто …» и характеристики из md уходят в таб (раскрывающийся блок «Подробнее о модели»), чтобы не дублировать их ниже.
+  const tabInfo = isModel && car && lang === "ru" ? INFO[car.slug] : undefined;
+  let tabSeo = "";
+  if (tabInfo) {
+    const TAB_RE = /^(Об авто|Технические характеристики|Характеристики|Технические параметры)/i;
+    p.blocks = p.blocks.filter((b) => {
+      if (b.t !== "section" || !TAB_RE.test(b.title)) return true;
+      tabSeo += `<h3>${b.title}</h3>${b.html}`;
+      return false;
+    });
+  }
+
   // у ленты новостей и стены отзывов вступление — это сам список, его рисуют отдельные компоненты
   const list = doc.path === "/novosti" || doc.path === "/reviews";
   const contact = doc.path === "/contact";
@@ -227,6 +242,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
           <ModelHero h1={doc.h1} name={name} slug={car?.slug ?? ""} cls={doc.cls} mode={doc.mode} twin={twin} path={doc.path} crumbs={p.crumbs} specs={p.intro.specs} price={modelPrice(car, doc.mode, lang) ?? p.intro.price} oldPrice={car ? (doc.mode === "vykup" ? car.buyOld : car.old) : undefined} chips={car ? saleChips(car, lang, doc.mode === "vykup" ? "buy" : "rent") : []} btns={p.intro.btns.length ? p.intro.btns : [{ label: ui(lang).modelStart, href: "#zayavka" }]} gallery={doc.gallery} lang={lang} panels={modelPanels(p, car, doc.cls ? ui(lang).cls[doc.cls] ?? undefined : undefined, doc.mode, lang)} trims={trimsOf(car, doc.mode, lang)} />
         ) : (
           <PageHero eyebrow={eyebrowOf(doc, lang)} h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={list || own ? [] : p.intro.paras} btns={p.intro.btns} introHtml={list || own ? "" : p.intro.html} cars={heroCars(doc)} lang={lang} video={classVideo} stats={heroStats(doc, heroCars(doc), lang)} count={doc.path === "/novosti" ? articles(lang, ov).length : undefined} />
+        )}
+        {tabInfo && car && (
+          <ModelTabs name={name} mode={doc.mode === "vykup" ? "vykup" : "arenda"} info={tabInfo} line={LINE[car.cls] ?? LINE.komfort} rating={RATINGS[car.slug]} trims={trimRows(car, doc.mode)} seo={tabSeo || undefined} buyHref={doc.mode !== "vykup" && hasBuy(car) ? car.buy : undefined} />
         )}
         {doc.path === "/novosti" && <NewsGrid src={doc.body} list={articles(lang, ov)} lang={lang} />}
         {doc.path === "/reviews" && <ReviewsWall items={await siteReviews(parseReviews(doc.body))} lang={lang} />}
