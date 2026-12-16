@@ -37,3 +37,15 @@ export function trimsOf(car: FleetCar | undefined, mode: "arenda" | "vykup" | un
   }
   return out.length > 1 ? out : undefined;
 }
+
+/** Комплектации со строками цен — для табов «Комплектация» и «Условия» (одна комплектация — одна запись без названия) */
+export function trimRows(car: FleetCar | undefined, mode: "arenda" | "vykup" | undefined): { name: string; rows: PriceRow[] }[] {
+  if (!car) return [];
+  const base = mode === "vykup" ? buyRows(car) : rentRows(car);
+  if (!base.length) return [];
+  const list = TRIMS[car.slug]?.[mode === "vykup" ? "buy" : "rent"] ?? [];
+  if (list.length < 2) return [{ name: "", rows: base }];
+  return list
+    .map((t) => ({ name: t.name, rows: t.rows ? base.map((r, j) => ({ ...r, p: t.rows![j] ?? 0, o: undefined })).filter((r) => r.p > 0) : base }))
+    .filter((t) => t.rows.length);
+}
