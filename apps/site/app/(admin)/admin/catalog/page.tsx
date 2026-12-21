@@ -10,6 +10,8 @@ import { LIM } from "@/lib/admin/limits";
 import Link from "next/link";
 import { getSetting } from "@/lib/admin/store";
 import { fileRowsFor, type PriceTables } from "@/lib/prices";
+import { fileTrims } from "@/lib/trims";
+import { INFO } from "@/lib/model-info";
 import type { FleetCar } from "@/lib/fleet";
 import { PriceEditor, type Model } from "@/components/admin/PriceEditor";
 import { savePricesAction } from "../actions-prices";
@@ -35,7 +37,13 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
       const t = tables[c.slug];
       const own = kind === "rent" ? t?.rent : t?.buy;
       const file = fileRowsFor(c, kind).map((r) => ({ k: r.k, p: r.p, ...(r.o ? { o: r.o } : {}), ...(kind === "buy" ? { dep: r.dep ?? 0 } : {}) }));
-      return { slug: c.slug, name: c.name, cls: c.cls, clsName: clsName[c.cls] ?? c.cls, rows: own ?? file, file, custom: Boolean(own), disp: (kind === "rent" ? t?.rentDisp : t?.buyDisp) ?? "auto" };
+      const rows = own ?? file;
+      // комплектации: из админки или (если там ещё не задавали) из файла с описаниями из карточки модели
+      const ownTrims = kind === "rent" ? t?.rentTrims : t?.buyTrims;
+      const descs = Array.isArray(INFO[c.slug]?.desc) ? (INFO[c.slug]!.desc as string[]) : [];
+      const fTrims = fileTrims(c.slug, kind, rows).map((x, i) => ({ ...x, desc: descs[i] ?? "" }));
+      return { slug: c.slug, name: c.name, cls: c.cls, clsName: clsName[c.cls] ?? c.cls, rows, file, custom: Boolean(own), disp: (kind === "rent" ? t?.rentDisp : t?.buyDisp) ?? "auto",
+        trims: ownTrims ?? fTrims, fileTrims: fTrims, customTrims: Boolean(ownTrims) };
     });
   const SCHED = { rent: ["7/0", "6/1", "5/2", "1–2 дня", "3–7 дней", "8–15 дней", "16–29 дней", "от 30 дней"], buy: ["1 год", "1,5 года", "2 года", "3 года"] };
   const assets = ((await getSetting<Record<string, string>>("assets")) ?? {}) as Record<string, string>;
