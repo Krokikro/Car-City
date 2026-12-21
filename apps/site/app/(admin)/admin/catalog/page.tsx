@@ -9,7 +9,7 @@ import { HomeFleetOrder } from "@/components/admin/HomeFleetOrder";
 import { LIM } from "@/lib/admin/limits";
 import Link from "next/link";
 import { getSetting } from "@/lib/admin/store";
-import { fileRowsFor, type PriceTables } from "@/lib/prices";
+import { fileRowsFor, type PriceTables, type TrimSet } from "@/lib/prices";
 import { fileTrims } from "@/lib/trims";
 import { INFO } from "@/lib/model-info";
 import type { FleetCar } from "@/lib/fleet";
@@ -42,8 +42,12 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
       const ownTrims = kind === "rent" ? t?.rentTrims : t?.buyTrims;
       const descs = Array.isArray(INFO[c.slug]?.desc) ? (INFO[c.slug]!.desc as string[]) : [];
       const fTrims = fileTrims(c.slug, kind, rows).map((x, i) => ({ ...x, desc: descs[i] ?? "" }));
+      // опции оснащения, которые отличаются по комплектациям (в карточке модели помечены «010»): галочки у каждой комплектации
+      // всё оснащение модели (вкладка «Комплектация» на сайте): галочки у каждой комплектации; по умолчанию — отметки «010» из карточки модели
+      const eqOpts = (INFO[c.slug]?.eq ?? []).flatMap(([, items]) => items.map((o) => (typeof o === "string" ? [o, ""] as const : o)));
+      const withEq = (list: TrimSet[]) => (eqOpts.length ? list.map((x, i) => ({ ...x, eq: x.eq ?? eqOpts.filter((o) => (o[1][i] ?? "1") !== "0").map((o) => o[0]) })) : list);
       return { slug: c.slug, name: c.name, cls: c.cls, clsName: clsName[c.cls] ?? c.cls, rows, file, custom: Boolean(own), disp: (kind === "rent" ? t?.rentDisp : t?.buyDisp) ?? "auto",
-        trims: ownTrims ?? fTrims, fileTrims: fTrims, customTrims: Boolean(ownTrims) };
+        trims: withEq(ownTrims ?? fTrims), fileTrims: withEq(fTrims), customTrims: Boolean(ownTrims), eqOpts: eqOpts.map((o) => o[0]) };
     });
   const SCHED = { rent: ["7/0", "6/1", "5/2", "1–2 дня", "3–7 дней", "8–15 дней", "16–29 дней", "от 30 дней"], buy: ["1 год", "1,5 года", "2 года", "3 года"] };
   const assets = ((await getSetting<Record<string, string>>("assets")) ?? {}) as Record<string, string>;
