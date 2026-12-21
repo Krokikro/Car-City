@@ -655,3 +655,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: #8a8aff
 .pnl-trims[open] summary b::before { content: "▾ "; }
 .pnl-trims > .pnl-trim, .pnl-trims > .pnl-trims-btns, .pnl-trims > .pnl-trim-note { margin-top: 8px; }
 .pnl-trim-prices input { color: var(--ink); }
+.pnl-trim-eq { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; align-items: center; }
+.pnl-trim-eq > span { flex-basis: 100%; font-size: 12px; }
+.pnl-trim-eq label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.pnl-trim-eq input { width: 16px; height: 16px; min-height: 0; }

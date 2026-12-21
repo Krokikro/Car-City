@@ -53,7 +53,8 @@ export async function savePricesAction(fd: FormData) {
         if (!name || [...name].length > 60) return errs.push(`${n}: укажите название (до 60 символов)`);
         if (names.has(name.toLowerCase())) return errs.push(`${n}: название «${name}» повторяется`);
         names.add(name.toLowerCase());
-        if (i === 0) return trims!.push({ name, ...(desc ? { desc } : {}) });
+        const eq = Array.isArray(t?.eq) ? [...new Set(t.eq.map((x) => String(x).trim().slice(0, 120)).filter(Boolean))].slice(0, 80) : undefined;
+        if (i === 0) return trims!.push({ name, ...(desc ? { desc } : {}), ...(eq ? { eq } : {}) });
         const p: Record<string, number> = {};
         for (const [k, v] of Object.entries(t?.p ?? {})) {
           const val = Math.round(Number(v));
@@ -67,7 +68,7 @@ export async function savePricesAction(fd: FormData) {
           dep = Math.max(0, Math.round(Number(t.dep)));
           if (!Number.isFinite(dep) || dep > 5_000_000) return errs.push(`${n}: взнос — до 5 000 000 ₽`);
         }
-        trims!.push({ name, p, ...(dep !== undefined ? { dep } : {}), ...(desc ? { desc } : {}) });
+        trims!.push({ name, p, ...(dep !== undefined ? { dep } : {}), ...(desc ? { desc } : {}), ...(eq ? { eq } : {}) });
       });
       if (trims.length === 1) { errs.push(`${car.name}: комплектаций должно быть хотя бы две (или ни одной)`); continue; }
     }
