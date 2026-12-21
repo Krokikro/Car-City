@@ -1,10 +1,12 @@
 "use client";
 // Таблица цен аренды или выкупа: модели × графики (сроки). У строки — цена в сутки, старая цена или скидка в %
-// (одно пересчитывается из другого), у выкупа — первоначальный взнос. У модели — формат показа скидки.
+// (одно пересчитывается из другого), у выкупа — первоначальный взнос. У модели — формат показа скидки
+// и комплектации (правка 21.12.2026): название, описание и цены по тем же строкам; первая комплектация — базовая.
 import { useMemo, useState } from "react";
 
 export interface Row { k: string; p: number; o?: number; dep?: number }
-export interface Model { slug: string; name: string; cls: string; clsName: string; rows: Row[]; disp: string; custom: boolean; file: Row[] }
+export interface Trim { name: string; desc?: string; p?: Record<string, number>; dep?: number }
+export interface Model { slug: string; name: string; cls: string; clsName: string; rows: Row[]; disp: string; custom: boolean; file: Row[]; trims: Trim[]; fileTrims: Trim[]; customTrims: boolean }
 
 const DISP: [string, string][] = [["auto", "Старая цена + плашка «−N%»"], ["old", "Только зачёркнутая старая цена"], ["badge", "Только плашка «−N%»"], ["upto", "Плашка «до −N%»"], ["none", "Не показывать скидку"]];
 const r10 = (n: number) => Math.round(n / 10) * 10;
@@ -15,6 +17,7 @@ export function PriceEditor({ kind, models, suggest, formId, canWrite }: { kind:
   const [data, setData] = useState(models);
   const [cls, setCls] = useState("");
   const [dirty, setDirty] = useState<Set<string>>(new Set());
+  const [trimDirty, setTrimDirty] = useState<Set<string>>(new Set());
   const classes = useMemo(() => [...new Map(models.map((m) => [m.cls, m.clsName])).entries()], [models]);
   const buy = kind === "buy";
 
@@ -23,8 +26,16 @@ export function PriceEditor({ kind, models, suggest, formId, canWrite }: { kind:
     setDirty((s) => new Set(s).add(slug));
   };
   const setRow = (slug: string, i: number, patch: Partial<Row>) => upd(slug, (m) => ({ ...m, rows: m.rows.map((r, j) => (j === i ? { ...r, ...patch } : r)) }));
+  const updTrims = (slug: string, fn: (t: Trim[], m: Model) => Trim[]) => {
+    upd(slug, (m) => ({ ...m, trims: fn(m.trims, m) }));
+    setTrimDirty((s) => new Set(s).add(slug));
+  };
+  const setTrim = (slug: string, i: number, patch: Partial<Trim>) => updTrims(slug, (t) => t.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const setTrimPrice = (slug: string, i: number, k: string, v: number) => updTrims(slug, (t) => t.map((x, j) => (j === i ? { ...x, p: { ...(x.p ?? {}), [k]: v } } : x)));
+  const swap = (slug: string, a: number, b: number) => updTrims(slug, (t) => { const n = [...t]; [n[a], n[b]] = [n[b], n[a]]; return n; });
 
-  const payload = JSON.stringify(data.filter((m) => dirty.has(m.slug)).map((m) => ({ slug: m.slug, disp: m.disp, rows: m.rows.filter((r) => r.k.trim() || r.p) })));
+  const payload = JSON.stringify(data.filter((m) => dirty.has(m.slug)).map((m) => ({ slug: m.slug, disp: m.disp, rows: m.rows.filter((r) => r.k.trim() || r.p),
+    ...(trimDirty.has(m.slug) ? { trims: m.trims } : {}) })));
   const shown = data.filter((m) => !cls || m.cls === cls);
 
   return (
@@ -71,6 +82,48 @@ export function PriceEditor({ kind, models, suggest, formId, canWrite }: { kind:
                   {m.custom && <button type="button" className="pnl-link-btn" onClick={() => upd(m.slug, (x) => ({ ...x, rows: x.file.map((r) => ({ ...r })), disp: "auto" }))}>вернуть цены из файла</button>}
                 </td></tr>
               )}
+              {m.rows.length > 0 && <tr className="pnl-trims-row"><td colSpan={buy ? 7 : 6}>
+                <details className="pnl-trims" open={m.trims.length > 0}>
+                  <summary className="pnl-trims-head">
+                    <b>Комплектации</b>
+                    <span className="pnl-muted">{m.trims.length > 1 ? `${m.trims.length} шт. — на странице модели переключатель комплектаций${trimDirty.has(m.slug) ? "" : m.customTrims ? " · из админки" : " · как в файле"}` : "нет — на странице одна цена"}</span>
+                  </summary>
+                  {m.trims.map((t, i) => (
+                    <div key={i} className="pnl-trim">
+                      <div className="pnl-trim-top">
+                        <span className="pnl-trim-n mono">{i + 1}</span>
+                        <input value={t.name} maxLength={60} disabled={!canWrite} placeholder={i === 0 ? "Базовая, например Active 2WD" : "Название, например Prime 2WD"} aria-label="Название комплектации" onChange={(e) => setTrim(m.slug, i, { name: e.target.value })} />
+                        {canWrite && i > 1 && <button type="button" className="pnl-icon-btn" title="Выше" aria-label="Выше" onClick={() => swap(m.slug, i, i - 1)}>↑</button>}
+                        {canWrite && i > 0 && i < m.trims.length - 1 && <button type="button" className="pnl-icon-btn" title="Ниже" aria-label="Ниже" onClick={() => swap(m.slug, i, i + 1)}>↓</button>}
+                        {canWrite && i > 0 && <button type="button" className="pnl-icon-btn" title="Удалить комплектацию" aria-label="Удалить комплектацию" onClick={() => updTrims(m.slug, (x) => x.filter((_, j) => j !== i))}>×</button>}
+                      </div>
+                      {i === 0 ? (
+                        <p className="pnl-muted pnl-trim-note">Базовая комплектация: цены — строки таблицы модели выше.</p>
+                      ) : (
+                        <div className="pnl-trim-prices">
+                          {m.rows.filter((r) => r.k.trim()).map((r) => (
+                            <label key={r.k}><span>{r.k}</span><input inputMode="numeric" value={t.p?.[r.k] || ""} disabled={!canWrite} placeholder="нет" onChange={(e) => setTrimPrice(m.slug, i, r.k, num(e.target.value))} aria-label={`Цена в сутки, ${r.k}`} /></label>
+                          ))}
+                          {buy && <label><span>Взнос</span><input inputMode="numeric" value={t.dep ?? ""} disabled={!canWrite} placeholder={String(m.rows[0]?.dep ?? 0)} onChange={(e) => { const v = e.target.value.trim(); setTrim(m.slug, i, { dep: v === "" ? undefined : num(v) }); }} aria-label="Первоначальный взнос" /></label>}
+                        </div>
+                      )}
+                      <textarea value={t.desc ?? ""} maxLength={600} rows={2} disabled={!canWrite} placeholder="Короткое описание комплектации для вкладки «Комплектация» (необязательно)" aria-label="Описание комплектации" onChange={(e) => setTrim(m.slug, i, { desc: e.target.value })} />
+                    </div>
+                  ))}
+                  {canWrite && (
+                    <div className="pnl-trims-btns">
+                      <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, (x, mm) => {
+                        const base = mm.rows.filter((r) => r.k.trim() && r.p);
+                        const add: Trim = { name: "", p: Object.fromEntries(base.map((r) => [r.k, r.p])) };
+                        return x.length ? [...x, add] : [{ name: "", desc: "" }, add];
+                      })}>{m.trims.length ? "+ комплектация" : "+ добавить комплектации"}</button>
+                      {m.trims.length > 0 && <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, () => [])}>убрать все комплектации</button>}
+                      {(m.customTrims || trimDirty.has(m.slug)) && m.fileTrims.length > 0 && <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, (_, mm) => mm.fileTrims.map((t) => ({ ...t, p: t.p ? { ...t.p } : undefined })))}>вернуть комплектации из файла</button>}
+                    </div>
+                  )}
+                  {m.trims.length > 1 && <p className="pnl-muted pnl-trim-note">Галочки оснащения на вкладке «Комплектация» (что есть в какой версии) идут по порядку комплектаций. Если добавили новую или поменяли порядок — проверьте эту вкладку на сайте.</p>}
+                </details>
+              </td></tr>}
             </tbody>
           ))}
         </table>
