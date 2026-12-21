@@ -10,8 +10,13 @@ interface CarPrices { rent?: PriceRow[]; buy?: PriceRow[] }
 /** Как показывать скидку: старая цена зачёркнута + плашка, только старая цена, только плашка «−N%», плашка «до −N%», не показывать */
 export type Disp = "auto" | "old" | "badge" | "upto" | "none";
 export const DISP_NAMES: Record<Disp, string> = { auto: "Старая цена + плашка", old: "Только зачёркнутая цена", badge: "Только плашка «−N%»", upto: "Плашка «до −N%»", none: "Не показывать скидку" };
-/** Таблица цен машины из админки (раздел «Автопарк и цены»). Пустой массив — этого вида у машины нет. */
-export interface PriceTable { rent?: PriceRow[]; buy?: PriceRow[]; rentDisp?: Disp; buyDisp?: Disp }
+/** Комплектация машины из админки. Первая в списке — базовая: её цены — строки таблицы модели (rent/buy).
+ *  У остальных цена в сутки по тем же строкам (ключ — график или срок, 0 или нет ключа — такого срока нет)
+ *  и, для выкупа, свой первоначальный взнос (если не задан — как у базовой). */
+export interface TrimSet { name: string; desc?: string; p?: Record<string, number>; dep?: number }
+/** Таблица цен машины из админки (раздел «Автопарк и цены»). Пустой массив — этого вида у машины нет.
+ *  rentTrims / buyTrims — комплектации; не задано — как в файле lib/trims.ts, пустой массив — без комплектаций. */
+export interface PriceTable { rent?: PriceRow[]; buy?: PriceRow[]; rentDisp?: Disp; buyDisp?: Disp; rentTrims?: TrimSet[]; buyTrims?: TrimSet[] }
 export type PriceTables = Record<string, PriceTable>;
 
 // Таблицы из админки: на сервере — из базы (overlay → setPriceTables), в браузере — из <script id="cc-prices">.
