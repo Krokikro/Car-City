@@ -13,7 +13,7 @@ export const DISP_NAMES: Record<Disp, string> = { auto: "Старая цена +
 /** Комплектация машины из админки. Первая в списке — базовая: её цены — строки таблицы модели (rent/buy).
  *  У остальных цена в сутки по тем же строкам (ключ — график или срок, 0 или нет ключа — такого срока нет)
  *  и, для выкупа, свой первоначальный взнос (если не задан — как у базовой). */
-export interface TrimSet { name: string; desc?: string; p?: Record<string, number>; dep?: number }
+export interface TrimSet { name: string; desc?: string; p?: Record<string, number>; dep?: number; /** опции оснащения (из тех, что отличаются по комплектациям), которые у неё есть */ eq?: string[] }
 /** Таблица цен машины из админки (раздел «Автопарк и цены»). Пустой массив — этого вида у машины нет.
  *  rentTrims / buyTrims — комплектации; не задано — как в файле lib/trims.ts, пустой массив — без комплектаций. */
 export interface PriceTable { rent?: PriceRow[]; buy?: PriceRow[]; rentDisp?: Disp; buyDisp?: Disp; rentTrims?: TrimSet[]; buyTrims?: TrimSet[] }

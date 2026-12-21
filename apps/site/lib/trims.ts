@@ -62,14 +62,14 @@ export function trimsOf(car: FleetCar | undefined, mode: "arenda" | "vykup" | un
 }
 
 /** Комплектации со строками цен — для табов «Комплектация» и «Условия» (одна комплектация — одна запись без названия) */
-export function trimRows(car: FleetCar | undefined, mode: "arenda" | "vykup" | undefined): { name: string; rows: PriceRow[] }[] {
+export function trimRows(car: FleetCar | undefined, mode: "arenda" | "vykup" | undefined): { name: string; rows: PriceRow[]; eq?: string[] }[] {
   if (!car) return [];
   const kind = mode === "vykup" ? "buy" : "rent";
   const base = kind === "buy" ? buyRows(car) : rentRows(car);
   if (!base.length) return [];
   const list = trimSets(car, kind, base);
   if (list.length < 2) return [{ name: "", rows: base }];
-  return list.map((t, i) => ({ name: t.name, rows: rowsOf(t, i, base) })).filter((t) => t.rows.length);
+  return list.map((t, i) => ({ name: t.name, rows: rowsOf(t, i, base), ...(t.eq ? { eq: t.eq } : {}) })).filter((t) => t.rows.length);
 }
 
 /** Описания комплектаций из админки (по порядку комплектаций); undefined — описаний в админке нет, берутся из карточки модели */
