@@ -5,8 +5,8 @@
 import { useMemo, useState } from "react";
 
 export interface Row { k: string; p: number; o?: number; dep?: number }
-export interface Trim { name: string; desc?: string; p?: Record<string, number>; dep?: number }
-export interface Model { slug: string; name: string; cls: string; clsName: string; rows: Row[]; disp: string; custom: boolean; file: Row[]; trims: Trim[]; fileTrims: Trim[]; customTrims: boolean }
+export interface Trim { name: string; desc?: string; p?: Record<string, number>; dep?: number; eq?: string[] }
+export interface Model { slug: string; name: string; cls: string; clsName: string; rows: Row[]; disp: string; custom: boolean; file: Row[]; trims: Trim[]; fileTrims: Trim[]; customTrims: boolean; eqOpts: string[] }
 
 const DISP: [string, string][] = [["auto", "Старая цена + плашка «−N%»"], ["old", "Только зачёркнутая старая цена"], ["badge", "Только плашка «−N%»"], ["upto", "Плашка «до −N%»"], ["none", "Не показывать скидку"]];
 const r10 = (n: number) => Math.round(n / 10) * 10;
@@ -107,6 +107,14 @@ export function PriceEditor({ kind, models, suggest, formId, canWrite }: { kind:
                           {buy && <label><span>Взнос</span><input inputMode="numeric" value={t.dep ?? ""} disabled={!canWrite} placeholder={String(m.rows[0]?.dep ?? 0)} onChange={(e) => { const v = e.target.value.trim(); setTrim(m.slug, i, { dep: v === "" ? undefined : num(v) }); }} aria-label="Первоначальный взнос" /></label>}
                         </div>
                       )}
+                      {m.eqOpts.length > 0 && (
+                        <div className="pnl-trim-eq" role="group" aria-label="Оснащение комплектации">
+                          <span className="pnl-muted">Оснащение — отметьте, что есть в этой комплектации (на сайте — вкладка «Комплектация»):</span>
+                          {m.eqOpts.map((o) => (
+                            <label key={o}><input type="checkbox" disabled={!canWrite} checked={(t.eq ?? []).includes(o)} onChange={(e) => setTrim(m.slug, i, { eq: e.target.checked ? [...(t.eq ?? []), o] : (t.eq ?? []).filter((x) => x !== o) })} />{o}</label>
+                          ))}
+                        </div>
+                      )}
                       <textarea value={t.desc ?? ""} maxLength={600} rows={2} disabled={!canWrite} placeholder="Короткое описание комплектации для вкладки «Комплектация» (необязательно)" aria-label="Описание комплектации" onChange={(e) => setTrim(m.slug, i, { desc: e.target.value })} />
                     </div>
                   ))}
@@ -114,14 +122,14 @@ export function PriceEditor({ kind, models, suggest, formId, canWrite }: { kind:
                     <div className="pnl-trims-btns">
                       <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, (x, mm) => {
                         const base = mm.rows.filter((r) => r.k.trim() && r.p);
-                        const add: Trim = { name: "", p: Object.fromEntries(base.map((r) => [r.k, r.p])) };
-                        return x.length ? [...x, add] : [{ name: "", desc: "" }, add];
+                        const eq = mm.eqOpts.length ? [...(x[x.length - 1]?.eq ?? mm.eqOpts)] : undefined;
+                        const add: Trim = { name: "", p: Object.fromEntries(base.map((r) => [r.k, r.p])), ...(eq ? { eq } : {}) };
+                        return x.length ? [...x, add] : [{ name: "", desc: "", ...(eq ? { eq: [...eq] } : {}) }, add];
                       })}>{m.trims.length ? "+ комплектация" : "+ добавить комплектации"}</button>
                       {m.trims.length > 0 && <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, () => [])}>убрать все комплектации</button>}
                       {(m.customTrims || trimDirty.has(m.slug)) && m.fileTrims.length > 0 && <button type="button" className="pnl-link-btn" onClick={() => updTrims(m.slug, (_, mm) => mm.fileTrims.map((t) => ({ ...t, p: t.p ? { ...t.p } : undefined })))}>вернуть комплектации из файла</button>}
                     </div>
                   )}
-                  {m.trims.length > 1 && <p className="pnl-muted pnl-trim-note">Галочки оснащения на вкладке «Комплектация» (что есть в какой версии) идут по порядку комплектаций. Если добавили новую или поменяли порядок — проверьте эту вкладку на сайте.</p>}
                 </details>
               </td></tr>}
             </tbody>
