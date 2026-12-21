@@ -11,7 +11,7 @@ import { siteReviews } from "@/lib/reviews";
 import { ReviewsWall } from "@/components/page/ReviewsWall";
 import { fleet, type FleetCar } from "@/lib/fleet";
 import { saleChips, hasRent, hasBuy } from "@/lib/prices";
-import { trimsOf, trimRows } from "@/lib/trims";
+import { trimsOf, trimRows, trimDescs } from "@/lib/trims";
 import { INFO, LINE, RATINGS } from "@/lib/model-info";
 import { ModelTabs } from "@/components/page/ModelTabs";
 import { syncPriceTables } from "@/lib/price-sync";
@@ -244,7 +244,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
           <PageHero eyebrow={eyebrowOf(doc, lang)} h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={list || own ? [] : p.intro.paras} btns={p.intro.btns} introHtml={list || own ? "" : p.intro.html} cars={heroCars(doc)} lang={lang} video={classVideo} stats={heroStats(doc, heroCars(doc), lang)} count={doc.path === "/novosti" ? articles(lang, ov).length : undefined} />
         )}
         {tabInfo && car && (
-          <ModelTabs name={name} mode={doc.mode === "vykup" ? "vykup" : "arenda"} info={tabInfo} line={LINE[car.cls] ?? LINE.komfort} rating={RATINGS[car.slug]} trims={trimRows(car, doc.mode)} seo={tabSeo || undefined} buyHref={doc.mode !== "vykup" && hasBuy(car) ? car.buy : undefined} />
+          <ModelTabs name={name} mode={doc.mode === "vykup" ? "vykup" : "arenda"} info={((d) => (d ? { ...tabInfo, desc: d } : tabInfo))(trimDescs(car, doc.mode))} line={LINE[car.cls] ?? LINE.komfort} rating={RATINGS[car.slug]} trims={trimRows(car, doc.mode)} seo={tabSeo || undefined} buyHref={doc.mode !== "vykup" && hasBuy(car) ? car.buy : undefined} />
         )}
         {doc.path === "/novosti" && <NewsGrid src={doc.body} list={articles(lang, ov)} lang={lang} />}
         {doc.path === "/reviews" && <ReviewsWall items={await siteReviews(parseReviews(doc.body))} lang={lang} />}
