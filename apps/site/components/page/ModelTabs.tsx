@@ -6,7 +6,7 @@ import type { EqItem, Icon, ModelInfo } from "@/lib/model-info";
 // Табы в карточке машины (правка 16.12.2026, макет «Frame 49»): «Об авто», «Комплектация», «Условия выкупа/аренды», «Характеристики».
 // Все четыре панели в разметке сразу (тексты видят поисковики), кнопки только переключают видимую. Стили — app/styles/v3.css (.mtab-*).
 
-export interface TabTrim { name: string; rows: { k: string; p: number; dep?: number }[] }
+export interface TabTrim { name: string; rows: { k: string; p: number; dep?: number }[]; /** опции оснащения, которые есть у комплектации (галочки из админки); нет — по отметкам в карточке модели */ eq?: string[] }
 interface Props {
   name: string;
   mode: "vykup" | "arenda";
@@ -48,7 +48,6 @@ const Star = ({ on }: { on: number }) => (
 
 const optName = (o: EqItem) => (typeof o === "string" ? o : o[0]);
 const has = (o: EqItem, i: number) => typeof o === "string" || o[1][i] !== "0";
-const varies = (o: EqItem, n: number) => typeof o !== "string" && Array.from({ length: n }, (_, i) => has(o, i)).some((v, _, a) => v !== a[0]);
 
 export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref }: Props) {
   const buy = mode === "vykup";
@@ -61,8 +60,11 @@ export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref 
   const [term, setTerm] = useState<number | null>(null);
 
   const n = trims.length;
-  const multi = n > 1 && info.eq.some(([, items]) => items.some((o) => varies(o, n)));
-  const groups = info.eq.map(([g, items]) => [g, diff ? items.filter((o) => varies(o, n)) : items] as const).filter(([, items]) => items.length);
+  // какие опции есть у комплектации: из админки (eq) или по отметкам «010» в карточке модели
+  const hasI = (o: EqItem, i: number) => (trims[i]?.eq ? trims[i].eq!.includes(optName(o)) : has(o, i));
+  const vary = (o: EqItem, k: number) => Array.from({ length: k }, (_, i) => hasI(o, i)).some((v, _, a) => v !== a[0]);
+  const multi = n > 1 && info.eq.some(([, items]) => items.some((o) => vary(o, n)));
+  const groups = info.eq.map(([g, items]) => [g, diff ? items.filter((o) => vary(o, n)) : items] as const).filter(([, items]) => items.length);
   const label = (t: TabTrim) => t.name || name;
   const minP = (t: TabTrim) => Math.min(...t.rows.map((r) => r.p));
 
@@ -158,7 +160,7 @@ export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref 
                 <tbody>
                   {groups.map(([g, items]) => [
                     <tr key={g} className="mtab-cmp-g"><td colSpan={picked.length + 1}>{g}</td></tr>,
-                    ...items.map((o) => <tr key={g + optName(o)}><td>{optName(o)}</td>{picked.map((i) => <td key={i}>{has(o, i) ? <Yes /> : <span className="mtab-no">—</span>}</td>)}</tr>),
+                    ...items.map((o) => <tr key={g + optName(o)}><td>{optName(o)}</td>{picked.map((i) => <td key={i}>{hasI(o, i) ? <Yes /> : <span className="mtab-no">—</span>}</td>)}</tr>),
                   ])}
                 </tbody>
               </table>
@@ -168,7 +170,7 @@ export function ModelTabs({ name, mode, info, line, rating, trims, seo, buyHref 
               {groups.map(([g, items]) => (
                 <div key={g}>
                   <h3>{g}</h3>
-                  <ul>{items.map((o) => (has(o, sel) ? <li key={optName(o)}><Yes />{optName(o)}</li> : <li key={optName(o)} className="mtab-off"><span className="mtab-no">—</span><s>{optName(o)}</s></li>))}</ul>
+                  <ul>{items.map((o) => (hasI(o, sel) ? <li key={optName(o)}><Yes />{optName(o)}</li> : <li key={optName(o)} className="mtab-off"><span className="mtab-no">—</span><s>{optName(o)}</s></li>))}</ul>
                 </div>
               ))}
             </div>
