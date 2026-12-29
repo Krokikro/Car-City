@@ -141,6 +141,8 @@ export const perks = [
 export const incomeAssumptions = {
   revenuePerHour: { ekonom: 900, komfort: 1100, "komfort-plus": 1300, biznes: 1900, gruzovoy: 1400, dostavka: 950 } as Record<CarClass, number>,
   parkCommission: 0.04,
+  /** комиссия парка при выкупе — 3% (прайс «АРЕНДА ТАКСИ») */
+  buyCommission: 0.03,
   /** Топливо: в среднем за 12-часовую смену водитель проезжает 350 км, тратит около 35 л бензина по 70 ₽ за литр */
   shiftHours: 12,
   shiftKm: 350,

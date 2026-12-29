@@ -64,7 +64,10 @@ export function localHref(url: string) {
   // файлы (pdf, картинки) остаются на старом домене, на страницы ведём внутри сайта
   if (/\.(pdf|docx?|xlsx?|webp|jpe?g|png|svg|gif|mp4)(\?|$)/i.test(url)) return url;
   const p = toPath(url);
-  return p === "/" ? "/" : p;
+  if (p === "/") return "/";
+  // адрес страницы — строчными: заглавные отдают 301 (правка SEO 29.12: ссылки сразу на конечный адрес)
+  const cut = p.search(/[?#]/);
+  return cut < 0 ? p.toLowerCase() : p.slice(0, cut).toLowerCase() + p.slice(cut);
 }
 
 /** Кнопки без ссылки на старом сайте открывают форму заявки — у нас это блок #zayavka на той же странице */

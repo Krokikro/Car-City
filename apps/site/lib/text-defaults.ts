@@ -102,16 +102,26 @@ export const PROMO: Record<string, PromoText> = {
   },
 };
 
-export const CALC_X: Record<string, { net: string; rent: string; fuel: string; fee: string; fromPerDay: string; day1: string; day2: string; day5: string; perWeek: string; hour2: string; hour5: string; perDay: string; split: string; disclaimer: string }> = {
+export const CALC_X: Record<string, { net: string; rent: string; fuel: string; fee: string; fromPerDay: string; day1: string; day2: string; day5: string; perWeek: string; hour2: string; hour5: string; perDay: string; split: string; disclaimer: string;
+  /** калькулятор выгоды выкупа (страница /vykup, правка SEO 29.12.2026) */
+  buyTitle: string; buyText: string; buyQ: string; buyPay: string; buyResult: string; owned: string; dep: string; noDep: string; buyDisclaimer: string }> = {
   ru: {
     net: "Вам на руки", rent: "Аренда авто", fuel: "Топливо (350 км в смену)", fee: "Комиссия парка {n}%", fromPerDay: "от {price} ₽/сутки",
     day1: "день", day2: "дня", day5: "дней", perWeek: "в неделю", hour2: "часа", hour5: "часов", perDay: "в день",
     split: "Куда уходит выручка за месяц", disclaimer: "Расчёт ориентировочный: реальный заработок зависит от спроса и вашего графика.",
+    buyTitle: "Рассчитайте выгоду выкупа", buyText: "Узнайте, сколько вы будете зарабатывать, выплачивая автомобиль, и когда он станет вашим",
+    buyQ: "Срок выкупа", buyPay: "Платёж за выкуп", buyResult: "Ваш доход при выкупе в", owned: "Через {term} автомобиль станет вашим",
+    dep: "Первый взнос — {sum} ₽, его можно разбить на части", noDep: "Без первоначального взноса",
+    buyDisclaimer: "Расчёт ориентировочный: точные условия выкупа фиксируются в договоре, заработок зависит от спроса и вашего графика.",
   },
   en: {
     net: "Your take-home", rent: "Car rental", fuel: "Fuel (350 km per shift)", fee: "Fleet commission {n}%", fromPerDay: "from {price} ₽/day",
     day1: "day", day2: "days", day5: "days", perWeek: "a week", hour2: "hours", hour5: "hours", perDay: "a day",
     split: "Where the monthly revenue goes", disclaimer: "An estimate: real earnings depend on demand and your schedule.",
+    buyTitle: "Calculate your rent-to-own benefit", buyText: "See how much you earn while paying off the car, and when it becomes yours",
+    buyQ: "Buy-out term", buyPay: "Buy-out payment", buyResult: "Your income with rent-to-own in", owned: "In {term} the car is yours",
+    dep: "First payment — {sum} ₽, can be split into parts", noDep: "No first payment",
+    buyDisclaimer: "An estimate: exact terms are fixed in the contract; earnings depend on demand and your schedule.",
   },
 };
 
