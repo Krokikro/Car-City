@@ -3,6 +3,7 @@ import { HtmlLang } from "@/components/HtmlLang";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { Ticker } from "@/components/home/Ticker";
 import { FleetGrid } from "@/components/home/FleetGrid";
+import { TradeIn } from "@/components/home/TradeIn";
 import { Benefits } from "@/components/home/Benefits";
 import { Trust } from "@/components/home/Trust";
 import { Promo } from "@/components/home/Promo";
@@ -34,6 +35,7 @@ export function HomePage({ lang = "ru" }: { lang?: Lang }) {
       <main id="main" className="home">
         <HeroVideo t={h.hero} />
         <Ticker items={h.ticker} />
+        <TradeIn t={h.tradeIn} lang={lang} />
         <FleetGrid t={h.fleet} lang={lang} cars={fleet.map((c) => ({ ...c }))} />
         <Steps steps={h.steps} />
         <Requirements req={h.requirements} />
