@@ -177,7 +177,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     notFound();
   }
   const ld = extraLd(ov, lang, doc.path);
-  let twin = twinOf(doc, lang, ov)?.path;
+  let twin = twinOf(doc, lang, ov)?.path?.toLowerCase();
   const isModel = doc.kind === "model";
   const p = parseDoc(doc.body, { twin, model: isModel, lang });
   // таблицы цен по моделям — из единого источника цен
@@ -244,7 +244,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
           <PageHero eyebrow={eyebrowOf(doc, lang)} h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={list || own ? [] : p.intro.paras} btns={p.intro.btns} introHtml={list || own ? "" : p.intro.html} cars={heroCars(doc)} lang={lang} video={classVideo} stats={heroStats(doc, heroCars(doc), lang)} count={doc.path === "/novosti" ? articles(lang, ov).length : undefined} />
         )}
         {tabInfo && car && (
-          <ModelTabs name={name} mode={doc.mode === "vykup" ? "vykup" : "arenda"} info={((d) => (d ? { ...tabInfo, desc: d } : tabInfo))(trimDescs(car, doc.mode))} line={LINE[car.cls] ?? LINE.komfort} rating={RATINGS[car.slug]} trims={trimRows(car, doc.mode)} seo={tabSeo || undefined} buyHref={doc.mode !== "vykup" && hasBuy(car) ? car.buy : undefined} />
+          <ModelTabs name={name} mode={doc.mode === "vykup" ? "vykup" : "arenda"} info={((d) => (d ? { ...tabInfo, desc: d } : tabInfo))(trimDescs(car, doc.mode))} line={LINE[car.cls] ?? LINE.komfort} rating={RATINGS[car.slug]} trims={trimRows(car, doc.mode)} seo={tabSeo || undefined} buyHref={doc.mode !== "vykup" && hasBuy(car) && car.buy ? langHref(car.buy, lang) : undefined} />
         )}
         {doc.path === "/novosti" && <NewsGrid src={doc.body} list={articles(lang, ov)} lang={lang} />}
         {doc.path === "/reviews" && <ReviewsWall items={await siteReviews(parseReviews(doc.body))} lang={lang} />}
@@ -290,7 +290,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
                 return <Calculator key={i} t={homeText(lang).calculator} classes={homeText(lang).fleet.classes} cars={fleet.map((c) => ({ ...c }))} initial={car?.cls} carSlug={doc.mode === "vykup" ? undefined : car?.slug} />;
               if (/(за 3 шага|in 3 steps|3 қадамда|3 кадамда|3 qadamda)/i.test(t)) { stepsDone = true; return <Fragment key={i}>{steps}</Fragment>; }
               if (/^(Требования к водител|Driver requirements|Жүргізушіге қойылатын|Айдоочуга коюлган|Haydovchiga)/i.test(t)) { reqDone = true; return <Requirements key={i} req={homeText(lang).requirements} />; }
-              if (/^(Не нашли то|Didn.t find|Іздегеніңізді|Издегениңизди|Izlaganingizni)/i.test(t)) return <ModelCta key={i} b={b} />;
+              if (/^(Не нашли то|Готовы начать|Didn.t find|Іздегеніңізді|Издегениңизди|Izlaganingizni)/i.test(t)) return <ModelCta key={i} b={b} />;
               if (/(Преимущества|Почему с нами|Почему водители|Почему выбирают Car City|Почему с Car City|вы получаете|Что получает водитель|Benefits|Why is it worth|Why drivers|артықшылық|артыкчылык|afzallik|Неге бізбен|Эмне үчүн биз|Nega biz)/i.test(t) && /<(ul|ol)/.test(b.html) && !/<table/.test(b.html))
                 return <BenefitsView key={i} b={b} n={n++} lang={lang} cta={!/^Дополнительные/i.test(t)} />;
               return <ModelText key={i} b={b} n={n++} twinOk={twinOk} />;
@@ -298,7 +298,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
             if (vykup) {
               const k = si++;
               const tiles = /class="tiles"/.test(b.html);
-              if (k === 0 && tiles) return <VykupBenefits key={i} b={b} n={n++} lang={lang} />;
+              if (k === 0 && tiles)
+                return (
+                  <Fragment key={i}>
+                    <VykupBenefits b={b} n={n++} lang={lang} />
+                    {/* калькулятор выгоды выкупа (правка SEO 29.12.2026) */}
+                    <Calculator t={homeText(lang).calculator} classes={homeText(lang).fleet.classes} cars={fleet.map((c) => ({ ...c }))} buy />
+                  </Fragment>
+                );
               if (k === 1 && tiles && /<h3/.test(b.html)) return <VykupConditions key={i} b={b} n={n++} />;
               if (k === 3) return <Section key={i} b={b} n={n++} center />;
               if (k === 4) return <Section key={i} b={{ ...b, html: savingsHtml(b.html) }} n={n++} extra="vk-save" />;
@@ -324,7 +331,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
               if (/class="tiles"/.test(b.html) && /<a href="[^"]+">/.test(b.html) && /(Парк авто|Автопарк|fleet)/i.test(t)) return <FleetNotes key={i} b={b} n={n++} lang={lang} />;
               if (/pill-row/.test(b.html)) {
                 const tariffs = tariffsOf(b.html, lang, CLASS_OF.find(([re]) => re.test(doc.path))?.[1]);
-                return tariffs.length && !truckPage ? <TariffCards key={i} terms={{ title: b.title, tariffs, btn: b.btns?.[0] }} lang={lang} /> : null;
+                return tariffs.length && !truckPage ? <TariffCards key={i} terms={{ title: b.title, tariffs, btn: b.btns?.[0] }} lang={lang} carousel /> : null;
               }
               if (/^(Отзывы|Reviews|Пікірлер|Пикирлер|Fikrlar)$/i.test(t)) return <Reviews key={i} lang={lang} t={homeText(lang).reviews} />;
               if (/(Почему с нами выгодно|Почему аренда с выкупом|Преимущества аренды (авто )?с выкупом|Преимущества грузового|Начни зарабатывать|Why (it pays|rent)|Benefits of|Advantages of)/i.test(t) && !/<table|class="qgrid"/.test(b.html))
