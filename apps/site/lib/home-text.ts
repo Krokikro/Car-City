@@ -25,6 +25,7 @@ export const ruHome = {
     scroll: "Листайте вниз",
   },
   ticker: ["Первый день бесплатно", "Без залога и депозита", "Машина в день заявки", "Поддержка 24/7", "Выкуп от 1 года", "Комиссия 4%"],
+  tradeIn: { badge: "TRADE-IN", title: "Новое такси под выкуп", sub: "Ваш старый автомобиль примем в зачёт", button: "Подробнее", href: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
   fleet: {
     eyebrow: "Автопарк",
     models: "моделей",
