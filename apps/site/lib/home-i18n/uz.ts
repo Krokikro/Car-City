@@ -18,6 +18,7 @@ export const uz: HomeText = {
     scroll: "Pastga suring",
   },
   ticker: ["Birinchi kun bepul", "Garovsiz va depozitsiz", "Ariza bergan kuni avto", "Yordam 24/7", "Sotib olish 1 yildan", "Komissiya 4%"],
+  tradeIn: { badge: "TRADE-IN", title: "Yangi taksi sotib olish sharti bilan", sub: "Eski avtomobilingizni hisobga olamiz", button: "Batafsil", href: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
   fleet: {
     eyebrow: "Avtopark",
     models: "model",

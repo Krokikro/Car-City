@@ -18,6 +18,7 @@ export const ky: HomeText = {
     scroll: "Ылдый жылдырыңыз",
   },
   ticker: ["Биринчи күн бекер", "Күрөөсүз жана депозитсиз", "Өтүнмө берген күнү унаа", "Колдоо 24/7", "Сатып алуу 1 жылдан", "Комиссия 4%"],
+  tradeIn: { badge: "TRADE-IN", title: "Жаңы такси сатып алууга", sub: "Эски унааңызды эсепке алабыз", button: "Кененирээк", href: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
   fleet: {
     eyebrow: "Автопарк",
     models: "модель",

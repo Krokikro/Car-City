@@ -18,6 +18,7 @@ export const kk: HomeText = {
     scroll: "Төмен айналдырыңыз",
   },
   ticker: ["Бірінші күн тегін", "Кепілсіз және депозитсіз", "Өтінім берген күні көлік", "Қолдау 24/7", "Сатып алу 1 жылдан", "Комиссия 4%"],
+  tradeIn: { badge: "TRADE-IN", title: "Жаңа такси сатып алуға", sub: "Ескі көлігіңізді есепке аламыз", button: "Толығырақ", href: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
   fleet: {
     eyebrow: "Автопарк",
     models: "модель",
