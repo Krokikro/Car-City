@@ -2670,6 +2670,30 @@
 [data-theme="light"] .mtab-trim span.mono {
   color: var(--text);
 }
+[data-theme="light"] .tf-nav-b {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+[data-theme="light"] .tf-nav-b:hover {
+  background: var(--cc-signal);
+  color: var(--cc-on-signal);
+  border-color: var(--cc-signal);
+}
+[data-theme="light"] .tf-nav-b:focus-visible {
+  outline: 2px solid var(--cc-signal-text);
+}
+[data-theme="light"] .calc-terms .pill[aria-pressed="true"] {
+  background: var(--cc-signal);
+  color: var(--cc-on-signal);
+  border-color: var(--cc-signal);
+}
+[data-theme="light"] .calc-own {
+  color: var(--text-muted);
+}
+[data-theme="light"] .calc-own .b {
+  color: var(--text);
+}
 
 /* ── vykup.css ── */
 [data-theme="light"] .vk-sec::before {

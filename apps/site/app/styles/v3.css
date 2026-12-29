@@ -1397,3 +1397,25 @@ button.owner:hover, button.owner:focus-visible { border-color: rgba(255,183,0,.5
   .tib-btn { width: 100%; }
   .tib-title { font-size: clamp(22px, 6.4vw, 28px); }
 }
+.car-info .car-chips { margin: 2px 0 10px; }
+
+/* — «У нас доступны разные тарифы» на страницах классов: карусель вместо сетки (правка SEO 29.12.2026) — */
+.tf-carousel .tf-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(24px, 3.5vw, 44px); }
+.tf-carousel .tf-title { text-align: left; margin: 0; max-width: 16ch; font-size: clamp(32px, 4.4vw, 64px); }
+.tf-nav { display: flex; gap: 10px; }
+.tf-nav-b { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.tf-nav-b:hover { background: var(--cc-signal); color: var(--cc-on-signal); border-color: var(--cc-signal); }
+.tf-nav-b:focus-visible { outline: 2px solid var(--cc-signal); outline-offset: 3px; }
+.tf-carousel .tf-grid { display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-block: 10px 14px; margin-block: -10px -14px; scrollbar-width: none; }
+.tf-carousel .tf-grid::-webkit-scrollbar { display: none; }
+.tf-carousel .tf-card { flex: 0 0 clamp(270px, 30%, 400px); min-width: 0; scroll-snap-align: start; min-height: clamp(400px, 34vw, 520px); }
+@media (max-width: 860px) { .tf-carousel .tf-grid { display: flex; } .tf-carousel .tf-card { flex-basis: min(82vw, 360px); } }
+@media (max-width: 560px) { .tf-nav-b { width: 44px; height: 44px; } }
+
+/* — Калькулятор выгоды выкупа (страница «Выкуп», правка SEO 29.12.2026) — */
+.calc-terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.calc-terms .pill { cursor: pointer; }
+.calc-terms .pill[aria-pressed="true"] { background: var(--cc-signal); color: var(--cc-on-signal); border-color: var(--cc-signal); }
+.calc-terms .pill[aria-pressed="true"] .pill-count { color: inherit; opacity: .75; }
+.calc-own { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--text-muted); }
+.calc-own .b { color: var(--text); }

@@ -267,6 +267,7 @@
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 26px; color: var(--text); font: 400 clamp(19px, 1.6vw, 22px)/1.35 var(--font-text); }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary .faq-q { margin: 0; font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
 .faq summary i { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); transition: background .3s, border-color .3s, rotate .4s var(--ease-out); }
 .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--text); translate: -50% -50%; }
 .faq summary i::after { rotate: 90deg; }
