@@ -17,7 +17,7 @@ export function FaqHome({ t }: { t: HomeText["faq"] }) {
         <div className="faq">
           {faqHome.map((f, i) => (
             <details key={f.q}>
-              <summary><span>{f.q}</span><i aria-hidden="true" /></summary>
+              <summary><h3 className="faq-q">{f.q}</h3><i aria-hidden="true" /></summary>
               <div className="faq-a" dangerouslySetInnerHTML={{ __html: f.a.map((p) => marked.parse(p, { async: false }) as string).join("") }} />
             </details>
           ))}
