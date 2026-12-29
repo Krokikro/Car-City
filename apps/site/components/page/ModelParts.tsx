@@ -15,16 +15,29 @@ type Part =
   | { k: "list"; items: string[] }
   | { k: "btn"; html: string };
 
+// Таблица цен в тексте модели не выводится (цены — в шапке модели и в табах), поэтому подводка к ней
+// («Расценки на …», «Цены на … зависят от …») тоже убирается, чтобы не висела без таблицы (правка SEO 29.12.2026).
+const PRICE_H = /^(Расценки|Цены|Стоимость)(\s|$)/i;
+const PRICE_P = /(зависят|зависит) от выбранного/i;
+function dropPriceLead(list: Part[]): Part[] {
+  const out = list.filter((x) => !(x.k === "p" && PRICE_P.test(strip(x.html))));
+  return out.filter((x, i) => {
+    if (x.k !== "h" || !PRICE_H.test(x.text)) return true;
+    const next = out[i + 1];
+    return !!next && next.k !== "h" && !(next.k === "p" && TWIN.test(strip(next.html)));
+  });
+}
+
 function parts(html: string): Part[] {
   const out: Part[] = [];
   const re = /<p class="btn-row">([\s\S]*?)<\/p>|<p(?: [^>]*)?>([\s\S]*?)<\/p>|<h[34][^>]*>([\s\S]*?)<\/h[34]>|<(?:ul|ol)[^>]*>([\s\S]*?)<\/(?:ul|ol)>/g;
   for (const m of html.matchAll(re)) {
     if (m[1] !== undefined) out.push({ k: "btn", html: m[1] });
-    else if (m[2] !== undefined) { if (m[2].trim()) out.push({ k: "p", html: m[2].trim() }); }
+    else if (m[2] !== undefined) { if (strip(m[2]) || /<img/i.test(m[2])) out.push({ k: "p", html: m[2].trim() }); }
     else if (m[3] !== undefined) out.push({ k: "h", text: strip(m[3]) });
     else if (m[4] !== undefined) out.push({ k: "list", items: [...m[4].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => x[1].trim()) });
   }
-  return out;
+  return dropPriceLead(out);
 }
 
 const TECH = /характеристик|параметр|technical|spec/i;

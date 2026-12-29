@@ -11,6 +11,7 @@ import { GenImage, pageKey } from "../GenImage";
 import { HeroExtra } from "./HeroExtra";
 import { asset, href, type Lang } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
+import { homeText } from "@/lib/home-text";
 
 const RENT: Record<string, string> = {
   "/klassyi-avtomobilej": "/",
@@ -176,6 +177,26 @@ function CarTile({ c, lang = "ru" }: { c: Card; lang?: Lang }) {
         </div>
         <div className="car-info">
           <h3>{loc(lang, c.name)}</h3>
+          {/* двигатель и коробка — как в карточках на главной (правка SEO 29.12.2026: грузовые и все классы) */}
+          {car && (car.engine || car.gearbox) && (() => {
+            const f = homeText(lang).fleet;
+            return (
+              <ul className="ft-specs car-chips" aria-label="Характеристики">
+                {car.engine && (
+                  <li title={f.engine}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h2V8h3V6h6v2h2l2 3h1v6h-1l-2 2H9l-2-2H6v-3H4z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+                    {loc(lang, car.engine)}
+                  </li>
+                )}
+                {car.gearbox && (
+                  <li title={f.gearbox}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M12 5v14M18 5v7H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><circle cx="6" cy="5" r="1.6" fill="currentColor" /><circle cx="12" cy="5" r="1.6" fill="currentColor" /><circle cx="18" cy="5" r="1.6" fill="currentColor" /></svg>
+                    {car.gearbox === "Автомат" ? f.auto : loc(lang, car.gearbox)}
+                  </li>
+                )}
+              </ul>
+            );
+          })()}
           {c.specs.length > 0 && (
             <dl className="car-specs">
               {c.specs.map(([k, v]) => <div key={k}><dt>{loc(lang, k)}:</dt><dd>{loc(lang, v)}</dd></div>)}
@@ -257,7 +278,7 @@ export function Faq({ b, lang = "ru" }: { b: Extract<Block, { t: "faq" }>; lang?
         <div className="faq">
           {b.items.map((f, i) => (
             <details key={f.q}>
-              <summary><span>{f.q}</span><i aria-hidden="true" /></summary>
+              <summary><h3 className="faq-q">{f.q}</h3><i aria-hidden="true" /></summary>
               <div className="faq-a" dangerouslySetInnerHTML={{ __html: f.a }} />
             </details>
           ))}

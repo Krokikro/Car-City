@@ -13,9 +13,17 @@ const T = {
   en: { from: "from", day: "₽/day", models: "models", more: "See the cars" },
 };
 
-export function TariffCards({ terms, lang = "ru", className = "" }: { terms: Pick<Terms, "title" | "tariffs" | "btn">; lang?: Lang; className?: string }) {
+export function TariffCards({ terms, lang = "ru", className = "", carousel = false }: { terms: Pick<Terms, "title" | "tariffs" | "btn">; lang?: Lang; className?: string; carousel?: boolean }) {
   const t = T[lang as keyof typeof T] ?? T.ru;
   const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  // карусель (страницы классов, правка SEO 29.12.2026): листаем на одну карточку
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>(".tf-card");
+    if (!el || !card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + 18), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   useEffect(() => {
     const el = root.current!;
@@ -50,11 +58,19 @@ export function TariffCards({ terms, lang = "ru", className = "" }: { terms: Pic
 
   if (!terms.tariffs.length) return null;
   return (
-    <section className={`section tf ${className}`} aria-labelledby="tf-h" ref={root}>
+    <section className={`section tf ${carousel ? "tf-carousel " : ""}${className}`} aria-labelledby="tf-h" ref={root}>
       <div className="tf-band" aria-hidden="true"><div data-skew /></div>
       <div className="wrap">
-        <h2 className="display tf-title" id="tf-h" data-split>{terms.title}</h2>
-        <div className="tf-grid">
+        <div className="tf-top">
+          <h2 className="display tf-title" id="tf-h" data-split>{terms.title}</h2>
+          {carousel && terms.tariffs.length > 1 && (
+            <div className="tf-nav">
+              <button type="button" className="tf-nav-b" aria-label="Предыдущие тарифы" onClick={() => step(-1)}>←</button>
+              <button type="button" className="tf-nav-b" aria-label="Следующие тарифы" onClick={() => step(1)}>→</button>
+            </div>
+          )}
+        </div>
+        <div className="tf-grid" ref={track} onKeyDown={carousel ? (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); } : undefined}>
           {terms.tariffs.map((c, i) => (
             <a key={c.href} href={href(c.href, lang)} className={`tf-card tf-${c.cls}`} data-fx style={{ ["--i" as string]: i }}>
               <div className="tm-glow" aria-hidden="true" />
