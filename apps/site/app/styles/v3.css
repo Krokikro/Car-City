@@ -1365,3 +1365,35 @@ button.owner:hover, button.owner:focus-visible { border-color: rgba(255,183,0,.5
 .mtab-cmp td .mtab-yes { display: block; margin-inline: auto; }
 .mtab-desc { margin: -8px 0 28px; max-width: 72ch; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; color: var(--text-muted); }
 .mtab-trim span.mono { color: var(--text); opacity: .75; }
+
+/* — Плашка «Trade-in» на главной (правка 29.12.2026): components/home/TradeIn.tsx. Всегда тёмная, как на макете — */
+.tib-sec { position: relative; z-index: 1; padding-block: clamp(8px, 1.5vw, 20px) 0; }
+.tib { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "text cta cars"; align-items: center; gap: 20px clamp(24px, 3vw, 48px); min-height: 132px; padding: 18px clamp(20px, 2.4vw, 36px); border-radius: var(--radius-card); border: 1px solid rgba(140, 160, 255, .18); background: linear-gradient(100deg, #07091A 0%, #0A0F2E 45%, #0E1748 75%, #0A1036 100%); color: #F4F5FA; box-shadow: 0 24px 60px -30px rgba(20, 40, 160, .55); }
+.tib::before { content: ""; position: absolute; z-index: -1; inset: auto -10% 18% 38%; height: 2px; background: linear-gradient(90deg, transparent, rgba(80, 140, 255, .9) 30%, rgba(140, 200, 255, 1) 60%, transparent); filter: blur(1px); box-shadow: 0 0 24px 4px rgba(60, 120, 255, .55); }
+.tib::after { content: ""; position: absolute; z-index: -1; inset: 0 0 0 40%; background: radial-gradient(60% 80% at 60% 85%, rgba(50, 90, 255, .35), transparent 70%), radial-gradient(40% 60% at 95% 10%, rgba(120, 80, 255, .25), transparent 70%); }
+.tib-text { grid-area: text; display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.tib-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-pill); font: 600 11px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: linear-gradient(#0B0E24, #0B0E24) padding-box, linear-gradient(90deg, #A855F7, #6366F1 50%, #22D3EE) border-box; border: 1.5px solid transparent; box-shadow: 0 0 18px -4px rgba(140, 90, 255, .7); }
+.tib-title { margin: 2px 0 0; font: 600 clamp(22px, 2.1vw, 32px)/1.08 var(--font-display); letter-spacing: -.01em; color: #fff; }
+.tib-sub { margin: 0; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.35; color: rgba(236, 238, 248, .78); }
+.tib-cta { grid-area: cta; }
+.tib-btn { white-space: nowrap; }
+.tib-cars { grid-area: cars; display: flex; align-items: center; justify-content: flex-end; gap: 0; min-width: 0; height: 100%; }
+.tib-car { display: block; flex: 0 1 auto; min-width: 0; }
+.tib-car img { display: block; height: clamp(130px, 12.5vw, 184px); width: auto; max-width: 100%; margin-block: -26px; object-fit: contain; -webkit-mask-image: radial-gradient(ellipse 54% 46% at 50% 60%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 54% 46% at 50% 60%, #000 62%, transparent 100%); }
+.tib-swap { flex: none; margin-inline: -18px; position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: radial-gradient(circle, rgba(70, 120, 255, .35), transparent 70%); filter: drop-shadow(0 0 10px rgba(90, 150, 255, .8)); }
+@media (max-width: 1099px) {
+  .tib { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "text cars" "cta cars"; align-content: center; }
+  .tib-cta { align-self: start; }
+  .tib-car img { height: clamp(96px, 13vw, 130px); }
+  .tib-swap { width: 36px; height: 36px; }
+  .tib-swap svg { width: 22px; height: 22px; }
+}
+@media (max-width: 699px) {
+  .tib { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "cars" "cta"; gap: 14px; padding: 20px; }
+  .tib::before { inset: auto -10% 92px 0; }
+  .tib::after { inset: 30% 0 0 0; }
+  .tib-cars { justify-content: center; margin-block: -6px; }
+  .tib-car img { height: clamp(84px, 27vw, 120px); margin-block: -10px; }
+  .tib-btn { width: 100%; }
+  .tib-title { font-size: clamp(22px, 6.4vw, 28px); }
+}
