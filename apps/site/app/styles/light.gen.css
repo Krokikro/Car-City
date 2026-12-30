@@ -2694,6 +2694,58 @@
 [data-theme="light"] .calc-own .b {
   color: var(--text);
 }
+[data-theme="light"] .tis {
+  background: var(--surface);
+}
+[data-theme="light"] .tis-step {
+  border-top: 1px solid var(--line);
+}
+[data-theme="light"] .tis-n {
+  color: var(--cc-signal-text);
+}
+[data-theme="light"] .tis-h {
+  color: var(--text);
+}
+[data-theme="light"] .tis-step p {
+  color: var(--text-muted);
+}
+[data-theme="light"] .tip-lead {
+  color: var(--text-muted);
+}
+[data-theme="light"] .tip-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+[data-theme="light"] .tip-k {
+  color: var(--text-faint);
+}
+[data-theme="light"] .tip-l {
+  color: var(--text-muted);
+}
+[data-theme="light"] .tip-v {
+  color: var(--text);
+}
+[data-theme="light"] .tip-scale {
+  color: var(--text-faint);
+}
+[data-theme="light"] .tip-res {
+  border-top: 1px solid var(--line);
+}
+[data-theme="light"] .tip-diff {
+  color: var(--cc-signal-text, var(--cc-signal-text));
+}
+[data-theme="light"] .tip-note {
+  color: var(--text-faint);
+}
+[data-theme="light"] .tic-sub {
+  color: var(--text-muted);
+}
+[data-theme="light"] .tia-body p {
+  color: var(--text-muted);
+}
+[data-theme="light"] .tia-floor {
+  background: repeating-conic-gradient(var(--cc-signal) 0 25%, transparent 0 50%) 0 0 / 40px 40px;
+}
 
 /* ── vykup.css ── */
 [data-theme="light"] .vk-sec::before {
