@@ -18,7 +18,7 @@ export const en: HomeText = {
     scroll: "Scroll down",
   },
   ticker: ["First day free", "No deposit", "Car on the day you apply", "Support 24/7", "Rent-to-own from 1 year", "Commission 4%"],
-  tradeIn: { badge: "TRADE-IN", title: "New taxi car to own", sub: "We accept your old car as part payment", button: "Learn more", href: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
+  tradeIn: { badge: "TRADE-IN", title: "New taxi car to own", sub: "We accept your old car as part payment", button: "Learn more", href: "/trade-in", button2: "See available cars", href2: "/vykup", from: "volkswagen-polo-1.6", to: "geely-preface" },
   fleet: {
     eyebrow: "Our fleet",
     models: "models",
