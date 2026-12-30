@@ -3,7 +3,8 @@ import type { HomeText } from "@/lib/home-text";
 import { carImages } from "@/lib/car-images";
 
 // Рекламная плашка «Новое такси под выкуп / Trade-in» между бегущей лентой и автопарком (правка 29.12.2026, макет «Frame 54550»).
-// Тексты, ссылка и машины правятся в админке: Тексты → Главная → «Плашка «Trade-in»». Пустая ссылка — плашки нет.
+// Две кнопки (30.12.2026): «Подробнее» → страница трейд-ина /trade-in, «Посмотреть наличие» → каталог выкупа.
+// Тексты, ссылки и машины правятся в админке: Тексты → Главная → «Плашка «Trade-in»». Пустая ссылка — плашки нет.
 // Плашка всегда тёмная (как на макете), в светлой теме тоже: её правила исключены из генератора светлой темы.
 
 function Car({ slug, side }: { slug: string; side: "from" | "to" }) {
@@ -29,6 +30,7 @@ export function TradeIn({ t, lang }: { t: HomeText["tradeIn"]; lang: Lang }) {
           </div>
           <div className="tib-cta">
             <a className="btn btn-primary btn-sm tib-btn" href={href(t.href.trim(), lang)}>{t.button}</a>
+            {t.button2?.trim() && t.href2?.trim() && <a className="btn btn-ghost btn-sm tib-btn tib-btn2" href={href(t.href2.trim(), lang)}>{t.button2}</a>}
           </div>
           <div className="tib-cars" aria-hidden="true">
             <Car slug={t.from} side="from" />
