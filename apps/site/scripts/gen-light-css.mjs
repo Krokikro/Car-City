@@ -130,7 +130,7 @@ function scopeSel(sel) {
 const LONGHANDS = { background: /^(-webkit-)?background-(clip|size|position|repeat|origin|attachment|blend-mode)$/, "text-decoration": /^text-(decoration-(thickness|style|line)|underline-offset)$/ };
 // «Тёмные острова»: элементы, нарисованные как физические предметы (асфальт дороги, таксометр),
 // остаются в исходных цветах и на светлой странице. Подписи на крышах такси — вручную в light.css.
-const KEEP = /\.tib\b|\.tib-|\.road-|\.mt\b|\.mt-|\.stp-(n|t|sign)\b/;
+const KEEP = /\.tib\b|\.tib-|\.tih\b|\.tih-|\.road-|\.mt\b|\.mt-|\.stp-(n|t|sign)\b/;
 function convertRule(rule) {
   if (KEEP.test(rule.sel)) return "";
   const decls = []; const short = new Set();
