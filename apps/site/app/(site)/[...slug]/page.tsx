@@ -25,6 +25,7 @@ import { Steps, Requirements } from "@/components/home/Steps";
 import { VykupBenefits, VykupConditions, savingsHtml } from "@/components/page/VykupParts";
 import { BenefitsView, FleetNotes, PriceTable } from "@/components/page/ClassParts";
 import { TariffCards } from "@/components/page/TariffCards";
+import { TradeHero, TradeSteps, TradePaySec, TradeCars, TradeCta, isTradeIn } from "@/components/page/TradeInParts";
 import { Reviews } from "@/components/home/Reviews";
 import { tariffsOf } from "@/lib/terms";
 import { homeText } from "@/lib/home-text";
@@ -220,6 +221,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   let n = 0;
   // страница выкупа: выгоды, условия и тарифы — крупными карточками (тексты те же)
   const vykup = doc.path === "/vykup";
+  // страница «Трейд-ин» (30.12.2026): свои блоки по макету, выгоды и условия — как на странице выкупа
+  const tradeIn = isTradeIn(doc.path);
   let si = 0;
   // Бизнес-класс: с 06.11.2026 есть и аренда, страница — по адресу старого сайта /klassyi-avtomobilej/biznes
   const bizPage = doc.path === BIZ_PATH;
@@ -240,6 +243,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
           <ArticleView doc={doc} p={p} lang={lang} updatedAt={ov.updated.get(pageKey(lang, doc.path.toLowerCase()))} comments={await commentsOf(doc.path)} related={articles(lang, ov).filter((a) => a.path !== doc.path).sort((a, b) => (b.date ?? "").split(".").reverse().join("").localeCompare((a.date ?? "").split(".").reverse().join(""))).slice(0, 3).map((a) => ({ path: a.path, h1: a.h1, date: a.date }))} />
         ) : isModel ? (
           <ModelHero h1={doc.h1} name={name} slug={car?.slug ?? ""} cls={doc.cls} mode={doc.mode} twin={twin} path={doc.path} crumbs={p.crumbs} specs={p.intro.specs} price={modelPrice(car, doc.mode, lang) ?? p.intro.price} oldPrice={car ? (doc.mode === "vykup" ? car.buyOld : car.old) : undefined} chips={car ? saleChips(car, lang, doc.mode === "vykup" ? "buy" : "rent") : []} btns={p.intro.btns.length ? p.intro.btns : [{ label: ui(lang).modelStart, href: "#zayavka" }]} gallery={doc.gallery} lang={lang} panels={modelPanels(p, car, doc.cls ? ui(lang).cls[doc.cls] ?? undefined : undefined, doc.mode, lang)} trims={trimsOf(car, doc.mode, lang)} />
+        ) : tradeIn ? (
+          <TradeHero h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={p.intro.paras} btns={p.intro.btns} lang={lang} />
         ) : (
           <PageHero eyebrow={eyebrowOf(doc, lang)} h1={doc.h1} crumbs={p.crumbs} path={doc.path} paras={list || own ? [] : p.intro.paras} btns={p.intro.btns} introHtml={list || own ? "" : p.intro.html} cars={heroCars(doc)} lang={lang} video={classVideo} stats={heroStats(doc, heroCars(doc), lang)} count={doc.path === "/novosti" ? articles(lang, ov).length : undefined} />
         )}
@@ -294,6 +299,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
               if (/(Преимущества|Почему с нами|Почему водители|Почему выбирают Car City|Почему с Car City|вы получаете|Что получает водитель|Benefits|Why is it worth|Why drivers|артықшылық|артыкчылык|afzallik|Неге бізбен|Эмне үчүн биз|Nega biz)/i.test(t) && /<(ul|ol)/.test(b.html) && !/<table/.test(b.html))
                 return <BenefitsView key={i} b={b} n={n++} lang={lang} cta={!/^Дополнительные/i.test(t)} />;
               return <ModelText key={i} b={b} n={n++} twinOk={twinOk} />;
+            }
+            if (tradeIn) {
+              const t = b.title;
+              if (/^Как проходит/i.test(t)) return <TradeSteps key={i} b={b} />;
+              if (/^Как изменится/i.test(t)) return <TradePaySec key={i} b={b} />;
+              if (/^Авто под выкуп/i.test(t)) return <TradeCars key={i} b={b} lang={lang} />;
+              if (/^Ваша выгода/i.test(t) && /class="tiles"/.test(b.html)) return <VykupBenefits key={i} b={b} n={n++} lang={lang} />;
+              if (/^Условия выкупа/i.test(t) && /<h3/.test(b.html)) return <VykupConditions key={i} b={b} n={n++} />;
+              if (/^Запишитесь/i.test(t)) return <TradeCta key={i} b={b} />;
             }
             if (vykup) {
               const k = si++;
